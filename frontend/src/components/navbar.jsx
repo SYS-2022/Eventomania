@@ -35,19 +35,19 @@ function Nav() {
           <div className="offcanvas-body">
             <ul className="navbar-nav justify-content-end flex-grow-1 pe-3">
               <li className="nav-item">
-                <Link className="nav-link fs-3" to="/">Home</Link>
+                <Link className="nav-link fs-4" to="/">Home</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link fs-3" to="/about">About</Link>
+                <Link className="nav-link fs-4" to="/about">About</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link fs-3" to="/events">Events</Link>
+                <Link className="nav-link fs-4" to="/events">Events</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link fs-3" to="/shop">Shop</Link>
+                <Link className="nav-link fs-4" to="/shop">Shop</Link>
               </li>
             </ul>
-             <div class="d-lg-flex col-lg-1 justify-content-lg-center "> <button class="btn btn-primary rounded-1 px-4 py-2  fs-3">Login</button> </div>
+             <div class="d-lg-flex col-lg-1 justify-content-lg-center "> <button class="btn btn-primary rounded-1 px-4 py-2 fs-4">Login</button> </div>
           </div>
         </div>
       </div>

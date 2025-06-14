@@ -4,6 +4,8 @@ import Events from "./pages/events.jsx";
 import About from "./pages/about.jsx";
 import Shop from "./pages/shop.jsx";
 import Nav from "./components/navbar.jsx";
+import Footer from "./components/footer.jsx";
+import AdminLogin from "./pages/adminlogin.jsx";
 
 function App() {
   return (
@@ -15,7 +17,9 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/events" element={<Events />} />
         <Route path="/shop" element={<Shop />} />
+        <Route path="/login" element={<AdminLogin />} />
       </Routes>
+    <Footer />
     </BrowserRouter>
 
   )
