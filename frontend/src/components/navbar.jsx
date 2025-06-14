@@ -2,10 +2,10 @@ import { Link } from "react-router-dom";
 
 function Nav() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark" aria-label="Offcanvas navbar large">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-dark py-4" aria-label="Offcanvas navbar large">
       <div className="container-fluid">
-        <Link className="navbar-brand" to="/">EventManager</Link>
-        <button
+      <Link className="navbar-brand fs-2 fw-bold" to="/">EventManager</Link>
+      <button
           className="navbar-toggler"
           type="button"
           data-bs-toggle="offcanvas"
@@ -35,28 +35,19 @@ function Nav() {
           <div className="offcanvas-body">
             <ul className="navbar-nav justify-content-end flex-grow-1 pe-3">
               <li className="nav-item">
-                <Link className="nav-link" to="/">Home</Link>
+                <Link className="nav-link fs-3" to="/">Home</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/about">About</Link>
+                <Link className="nav-link fs-3" to="/about">About</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/events">Events</Link>
+                <Link className="nav-link fs-3" to="/events">Events</Link>
               </li>
               <li className="nav-item">
-                <Link className="nav-link" to="/shop">Shop</Link>
+                <Link className="nav-link fs-3" to="/shop">Shop</Link>
               </li>
             </ul>
-
-            <form className="d-flex mt-3 mt-lg-0" role="search">
-              <input
-                className="form-control me-2"
-                type="search"
-                placeholder="Search"
-                aria-label="Search"
-              />
-              <button className="btn btn-outline-success" type="submit">Search</button>
-            </form>
+             <div class="d-lg-flex col-lg-1 justify-content-lg-center "> <button class="btn btn-primary rounded-1 px-4 py-2  fs-3">Login</button> </div>
           </div>
         </div>
       </div>
