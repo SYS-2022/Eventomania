@@ -3,10 +3,13 @@ import Home from "./pages/home.jsx";
 import Events from "./pages/events.jsx";
 import About from "./pages/about.jsx";
 import Shop from "./pages/shop.jsx";
+import Nav from "./components/navbar.jsx";
 
 function App() {
   return (
+
     <BrowserRouter>
+    <Nav />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
@@ -14,6 +17,7 @@ function App() {
         <Route path="/shop" element={<Shop />} />
       </Routes>
     </BrowserRouter>
+
   )
 }
 
