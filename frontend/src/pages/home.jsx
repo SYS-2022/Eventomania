@@ -23,21 +23,23 @@ function Carousel() {
       </div>
 
       <div className="carousel-inner">
-        <div className="carousel-item active custom-carousel-item">
+        {/* Slide 1 */}
+        <div className="carousel-item active">
           <img
             src="https://www.weddingsutra.com/images/Vendor_Images/Wedding_Planners/q-events/q-events%20(11).jpg"
             className="d-block w-100 custom-carousel-img"
             alt="Wedding"
           />
           <div className="carousel-overlay"></div>
-          <div className="carousel-caption caption-left">
+          <div className="carousel-caption caption-center">
             <h1>Crafting Moments, Creating Magic</h1>
             <p>Turning your dream wedding into an unforgettable reality.</p>
             <a className="btn btn-lg btn-primary" href="#">Learn More</a>
           </div>
         </div>
 
-        <div className="carousel-item custom-carousel-item">
+        {/* Slide 2 */}
+        <div className="carousel-item">
           <img
             src="https://wtop.com/wp-content/uploads/2017/05/ThinkstockPhotos-526833490.jpg"
             className="d-block w-100 custom-carousel-img"
@@ -51,14 +53,15 @@ function Carousel() {
           </div>
         </div>
 
-        <div className="carousel-item custom-carousel-item">
+        {/* Slide 3 */}
+        <div className="carousel-item">
           <img
             src="https://cdn.firstcry.com/education/2022/12/29111202/101-Of-Planning-An-Unforgettable-Kids-Birthday-Party.jpg"
             className="d-block w-100 custom-carousel-img"
             alt="Birthday"
           />
           <div className="carousel-overlay"></div>
-          <div className="carousel-caption caption-right">
+          <div className="carousel-caption caption-center">
             <h1>Where Every Birthday Becomes an Adventure!</h1>
             <p>Making your child's special day full of joy and magic.</p>
             <a className="btn btn-lg btn-primary" href="#">Browse Gallery</a>
@@ -77,6 +80,8 @@ function Carousel() {
     </div>
   );
 }
+
+
 
 // Hero Section Component
 function HeroSection() {
