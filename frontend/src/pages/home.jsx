@@ -35,7 +35,7 @@ function Home() {
 
  const captionSlide1 = {
   ...captionBaseStyle,
-  left: "200px", // moved further in
+  left: "250px", // moved further in
   textAlign: "left",
 };
 
@@ -48,7 +48,7 @@ const captionSlide2 = {
 
 const captionSlide3 = {
   ...captionBaseStyle,
-  right: "200px", // moved further in
+  right: "250px", // moved further in
   textAlign: "right",
 };
 

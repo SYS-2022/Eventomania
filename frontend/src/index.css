@@ -1,0 +1,19 @@
+.custom-navbar {
+  background: linear-gradient(90deg, purple, lavender);
+  animation: gradientShift 6s ease infinite;
+  background-size: 200% 200%;
+  color: white; /* Optional: ensure text stays readable */
+}
+
+/* Gradient animation keyframes */
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
