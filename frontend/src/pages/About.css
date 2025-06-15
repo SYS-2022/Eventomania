@@ -37,6 +37,7 @@ body.dark-mode {
   font-weight: bolder;
   font-size: 2.5rem;
   background: linear-gradient(90deg, #6f42c1, #d63384);
+  background-clip: text; /* Added */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -94,6 +95,7 @@ body.dark-mode {
 
 .featurette h2 span {
   background: linear-gradient(135deg, #6f42c1, #d63384);
+  background-clip: text; /* Added */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -118,6 +120,7 @@ body.dark-mode {
 .about-event h2 {
   font-size: 2rem;
   background: linear-gradient(135deg, #6f42c1, #d63384);
+  background-clip: text; /* Added */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -137,6 +140,7 @@ body.dark-mode {
 .testimonial-title,
 .testimonial-subtitle {
   background: linear-gradient(135deg, #6f42c1, #d63384);
+  background-clip: text; /* Added */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -204,6 +208,7 @@ body.dark-mode {
 .testimonial-name {
   font-weight: bold;
   background: linear-gradient(135deg, #6f42c1, #d63384);
+  background-clip: text; /* Added */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -212,6 +217,7 @@ body.dark-mode {
   font-size: 2rem;
   cursor: pointer;
   background: linear-gradient(135deg, #6f42c1, #d63384);
+  background-clip: text; /* Added */
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   transition: transform 0.3s ease;
