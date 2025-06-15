@@ -2,56 +2,125 @@ import { Link } from "react-router-dom";
 
 function Nav() {
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-dark py-4" aria-label="Offcanvas navbar large">
-      <div className="container-fluid">
-      <Link className="navbar-brand fs-2 fw-bold" to="/">EventManager</Link>
-      <button
-          className="navbar-toggler"
-          type="button"
-          data-bs-toggle="offcanvas"
-          data-bs-target="#offcanvasNavbar2"
-          aria-controls="offcanvasNavbar2"
-          aria-label="Toggle navigation"
-        >
-          <span className="navbar-toggler-icon"></span>
-        </button>
+    <>
+      <style>
+        {`
+          /* Gradient text for brand */
+          .text-gradient {
+            background: linear-gradient(135deg, #6f42c1, #d63384);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+          }
 
-        <div
-          className="offcanvas offcanvas-end text-bg-dark"
-          tabIndex="-1"
-          id="offcanvasNavbar2"
-          aria-labelledby="offcanvasNavbar2Label"
-        >
-          <div className="offcanvas-header">
-            <h5 className="offcanvas-title" id="offcanvasNavbar2Label">Menu</h5>
-            <button
-              type="button"
-              className="btn-close btn-close-white"
-              data-bs-dismiss="offcanvas"
-              aria-label="Close"
-            ></button>
-          </div>
+          /* Gradient button */
+          .btn-gradient {
+            background: linear-gradient(135deg, #6f42c1, #d63384);
+            color: #fff;
+            border: none;
+            transition: all 0.3s ease;
+          }
 
-          <div className="offcanvas-body">
-            <ul className="navbar-nav justify-content-end flex-grow-1 pe-3">
-              <li className="nav-item">
-                <Link className="nav-link fs-4" to="/">Home</Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link fs-4" to="/about">About</Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link fs-4" to="/events">Events</Link>
-              </li>
-              <li className="nav-item">
-                <Link className="nav-link fs-4" to="/shop">Shop</Link>
-              </li>
-            </ul>
-             <div class="d-lg-flex col-lg-1 justify-content-lg-center "> <button class="btn btn-primary rounded-1 px-4 py-2 fs-4">Login</button> </div>
+          .btn-gradient:hover {
+            background: linear-gradient(135deg, #5a34a0, #b12c72);
+            color: #fff;
+            box-shadow: 0 0 10px rgba(214, 51, 132, 0.4);
+          }
+
+          /* Hover underline for nav links */
+          .nav-link-hover {
+            position: relative;
+            display: inline-block;
+            transition: color 0.3s ease;
+          }
+
+          .nav-link-hover::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            bottom: -3px;
+            width: 0%;
+            height: 2px;
+            background-color: #d63384;
+            transition: width 0.3s ease;
+          }
+
+          .nav-link-hover:hover::after {
+            width: 100%;
+          }
+
+          .offcanvas-header {
+            border-bottom: 1px solid #444;
+          }
+        `}
+      </style>
+
+      <nav className="navbar navbar-expand-lg navbar-dark py-4 shadow-sm" aria-label="Offcanvas navbar large">
+        <div className="container-fluid px-4">
+          <Link className="navbar-brand fs-2 fw-bold text-gradient" to="/">
+            EventManager
+          </Link>
+          <button
+            className="navbar-toggler"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#offcanvasNavbar2"
+            aria-controls="offcanvasNavbar2"
+            aria-label="Toggle navigation"
+          >
+            <span className="navbar-toggler-icon"></span>
+          </button>
+
+          <div
+            className="offcanvas offcanvas-end text-bg-dark"
+            tabIndex="-1"
+            id="offcanvasNavbar2"
+            aria-labelledby="offcanvasNavbar2Label"
+          >
+            <div className="offcanvas-header">
+              <h5 className="offcanvas-title fw-semibold" id="offcanvasNavbar2Label">
+                Menu
+              </h5>
+              <button
+                type="button"
+                className="btn-close btn-close-white"
+                data-bs-dismiss="offcanvas"
+                aria-label="Close"
+              ></button>
+            </div>
+
+            <div className="offcanvas-body">
+              <ul className="navbar-nav justify-content-end flex-grow-1 pe-3 gap-lg-3">
+                <li className="nav-item">
+                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/">
+                    Home
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/about">
+                    About
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/events">
+                    Events
+                  </Link>
+                </li>
+                <li className="nav-item">
+                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/shop">
+                    Shop
+                  </Link>
+                </li>
+              </ul>
+              <div className="d-lg-flex col-lg-1 justify-content-lg-center mt-3 mt-lg-0">
+                <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
+                  Login
+                </button>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </nav>
+      </nav>
+    </>
   );
 }
 

@@ -1,5 +1,5 @@
 import React from "react";
-import "./Home.css"; // Keep the styles in this file
+import "./Home.css";
 
 function Home() {
   return (
@@ -12,7 +12,7 @@ function Home() {
   );
 }
 
-// 1️⃣ Carousel Component
+// Carousel Component
 function Carousel() {
   return (
     <div id="myCarousel" className="carousel slide carousel-fade mb-5" data-bs-ride="carousel">
@@ -78,30 +78,28 @@ function Carousel() {
   );
 }
 
-// 2️⃣ Hero Section Component
+// Hero Section Component
 function HeroSection() {
   return (
-    <div className="container col-xxl-8 px-4 py-5 bg-dark text-white rounded-3">
-      <div className="row flex-lg-row-reverse align-items-center g-5 py-5">
-        <div className="col-10 col-sm-8 col-lg-6">
-          <img
-            src="https://getbootstrap.com/docs/5.3/assets/brand/bootstrap-logo.svg"
-            className="d-block mx-lg-auto img-fluid"
-            alt="Bootstrap"
-            width="700"
-            height="500"
-          />
-        </div>
-        <div className="col-lg-6">
-          <h1 className="display-5 fw-bold text-white lh-1 mb-3">
-            Responsive left-aligned hero with image
-          </h1>
-          <p className="lead">
-            Quickly design and customize responsive mobile-first sites with Bootstrap.
-          </p>
-          <div className="d-grid gap-2 d-md-flex justify-content-md-start">
-            <button className="btn btn-primary btn-lg px-4 me-md-2">Primary</button>
-            <button className="btn btn-outline-light btn-lg px-4">Default</button>
+    <div className="hero-section">
+      <div className="container px-5">
+        <div className="row align-items-center">
+          <div className="col-md-6 text-center text-md-start">
+            <h1 className="display-4 fw-bold mb-3">Make Every Event Unforgettable</h1>
+            <p className="lead ">
+              From weddings to concerts, we turn moments into memories with creative excellence.
+            </p>
+            <div className="d-grid gap-2 d-md-flex mt-3">
+              <button className="btn btn-light btn-lg px-4 me-md-2">Explore Services</button>
+              <button className="btn btn-outline-light btn-lg px-4">Get a Quote</button>
+            </div>
+          </div>
+          <div className="col-md-6 mt-4 mt-md-0 text-center">
+            <img
+              src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=80"
+              alt="Event illustration"
+              className="img-fluid rounded-4 shadow-lg hero-img"
+            />
           </div>
         </div>
       </div>
@@ -109,69 +107,98 @@ function HeroSection() {
   );
 }
 
-// 3️⃣ Custom Cards Container
+// Custom Cards Component
 function CustomCards() {
   const cards = [
     {
-      title: "Short title, long jacket",
-      location: "Earth",
-      duration: "3d",
-      imageUrl: "https://source.unsplash.com/random/400x300?event"
+      title: "Elegant Wedding Events",
+      location: "Paris",
+      duration: "3 days",
+      imageUrl: "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "Much longer title that wraps to multiple lines",
-      location: "Pakistan",
-      duration: "4d",
-      imageUrl: "https://source.unsplash.com/random/400x300?music"
+      title: "Live Music Concerts",
+      location: "New York",
+      duration: "1 night",
+      imageUrl: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "Another longer title belongs here",
-      location: "California",
-      duration: "5d",
-      imageUrl: "https://source.unsplash.com/random/400x300?birthday"
+      title: "Kids Birthday Party",
+      location: "San Francisco",
+      duration: "1 day",
+      imageUrl: "https://images.unsplash.com/photo-1508176338-0a376a1e0b05?auto=format&fit=crop&w=800&q=80"
     }
   ];
 
   return (
-    <div className="container px-4 py-5" id="custom-cards">
-      <h2 className="pb-2 border-bottom">Custom cards</h2>
-      <div className="row row-cols-1 row-cols-lg-3 align-items-stretch g-4 py-5">
+    <div className="container-fluid px-0 py-5" id="custom-cards">
+      <h2 className="pb-2 border-bottom text-center">Custom cards</h2>
+      <div className="row row-cols-1 row-cols-lg-3 g-4 px-4">
         {cards.map((card, index) => (
-          <CardItem key={index} {...card} />
+          <div className="col" key={index}>
+            <div
+              className="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg"
+              style={{
+                backgroundImage: `url(${card.imageUrl})`,
+                backgroundSize: "cover",
+                backgroundPosition: "center"
+              }}
+            >
+              <div className="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
+                <h3 className="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">{card.title}</h3>
+                <ul className="d-flex list-unstyled mt-auto">
+                  <li className="me-auto">
+                    <img
+                      src="https://github.com/twbs.png"
+                      alt="Bootstrap"
+                      width="32"
+                      height="32"
+                      className="rounded-circle border border-white"
+                    />
+                  </li>
+                  <li className="d-flex align-items-center me-3">📍 <small className="ms-2">{card.location}</small></li>
+                  <li className="d-flex align-items-center">📅 <small className="ms-2">{card.duration}</small></li>
+                </ul>
+              </div>
+            </div>
+          </div>
         ))}
       </div>
     </div>
   );
 }
 
-// 4️⃣ Individual Card Component
-function CardItem({ title, location, duration, imageUrl }) {
+// CardItem Section
+function CardItem() {
+  const cards = [
+    {
+      title: "Event Planning",
+      description: "Expert coordination from start to finish for weddings, parties, and more.",
+      label: "Plan"
+    },
+    {
+      title: "Venue Design",
+      description: "Transform spaces with beautiful decor and lighting tailored to your theme.",
+      label: "Design"
+    },
+    {
+      title: "Artist Booking",
+      description: "From DJs to performers, we book top talent to light up your event.",
+      label: "Book"
+    }
+  ];
+
   return (
-    <div className="col">
-      <div
-        className="card card-cover h-100 overflow-hidden text-bg-dark rounded-4 shadow-lg"
-        style={{
-          backgroundImage: `url(${imageUrl})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center"
-        }}
-      >
-        <div className="d-flex flex-column h-100 p-5 pb-3 text-white text-shadow-1">
-          <h3 className="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">{title}</h3>
-          <ul className="d-flex list-unstyled mt-auto">
-            <li className="me-auto">
-              <img
-                src="https://github.com/twbs.png"
-                alt="Bootstrap"
-                width="32"
-                height="32"
-                className="rounded-circle border border-white"
-              />
-            </li>
-            <li className="d-flex align-items-center me-3">📍 <small className="ms-2">{location}</small></li>
-            <li className="d-flex align-items-center">📅 <small className="ms-2">{duration}</small></li>
-          </ul>
-        </div>
+    <div className="carditem-section">
+      <div className="carditem-container">
+        {cards.map((card, index) => (
+          <div className="carditem-box" key={index}>
+            <div className="carditem-icon">{card.label}</div>
+            <h4 className="carditem-title">{card.title}</h4>
+            <p className="carditem-description">{card.description}</p>
+            <button className="btn btn-outline-primary mt-4">View Details</button>
+          </div>
+        ))}
       </div>
     </div>
   );
