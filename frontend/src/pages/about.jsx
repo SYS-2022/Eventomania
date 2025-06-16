@@ -24,17 +24,17 @@ const features = [
 
 const testimonials = [
   {
-    text: "DreamCraft made our annual corporate meet unforgettable with flawless execution and attention to detail.",
+    text: "EventManager made our annual corporate meet unforgettable with flawless execution and attention to detail.",
     name: "Amit Sharma",
     avatar: "https://randomuser.me/api/portraits/men/32.jpg"
   },
   {
-    text: "Our wedding was pure perfection—beautiful decor and seamless coordination by DreamCraft’s team.",
+    text: "Our wedding was pure perfection—beautiful decor and seamless coordination by EventManager’s team.",
     name: "Riya & Karan Mehra",
     avatar: "https://randomuser.me/api/portraits/women/45.jpg"
   },
   {
-    text: "As festival organizers, we loved DreamCraft’s creativity and professionalism. Can’t wait to work again!",
+    text: "As festival organizers, we loved EventManager’s creativity and professionalism. Can’t wait to work again!",
     name: "Priya Nair",
     avatar: "https://randomuser.me/api/portraits/women/68.jpg"
   },
@@ -59,7 +59,7 @@ const testimonials = [
 const FeatureSection = () => (
   <div className="about-page">
     <header className="header">
-      <h1>About Event Management</h1>
+      <h1>About EventManager</h1>
       <p>Turning Imagination into Reality</p>
     </header>
 
@@ -78,9 +78,9 @@ const FeatureSection = () => (
     </section>
 
     <section className="about-event">
-      <h2>Why Choose Event Management?</h2>
+      <h2>Why Choose EventManager?</h2>
       <p>
-        At Event Management, we believe every event tells a story — your story. Our passion lies in curating experiences that leave lasting impressions,
+        At EventManager, we believe every event tells a story — your story. Our passion lies in curating experiences that leave lasting impressions,
         whether it's an elegant corporate gala, an energetic festival, or an intimate private celebration.
         Our team blends creativity with precision planning to craft events that are memorable, seamless, and reflective of your unique vision.
         Partner with us, and transform your ideas into extraordinary moments.
@@ -158,15 +158,12 @@ const FeedbackForm = () => {
           </div>
           <input type="hidden" name="rating" value={rating} />
         </div>
-        <label>Name</label>
         <textarea
           name="name"
           maxLength="30"
           placeholder="Your Name"
           required
         ></textarea>
-
-        <label>Write review</label>
         <textarea
           name="text"
           maxLength="200"
