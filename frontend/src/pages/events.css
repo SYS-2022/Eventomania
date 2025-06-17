@@ -4,7 +4,7 @@
   --card-bg: #fff;
   --text-color: #333;
   --desc-color: #555;
-  --overlay-bg: rgba(0,0,0,0.6);
+  
   --button-bg: #007bff;
   --button-hover: #0056b3;
 }
@@ -16,13 +16,13 @@
     --text-color: #f0f0f0;
     --desc-color: #ccc;
     --overlay-bg: rgba(255,255,255,0.2);
-    --button-bg: #0d6efd;
-    --button-hover: #0a58ca;
+    --button-bg: #9377c7;
+    --button-hover: #ca41ad;
   }
 }
 
 body {
-  background-color: var(--bg-color);
+  background-color: #c7b3ee;
   margin: 0;
   padding: 0;
 }
@@ -39,10 +39,9 @@ body {
 .event-card {
   width: 450px;
   height: 450px;
-  border: 1px solid #ddd;
   border-radius: 10px;
   overflow: hidden;
-  background: var(--card-bg);
+  background: #352154;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
   display: flex;
   flex-direction: column;
@@ -99,12 +98,13 @@ body {
 }
 
 .event-title {
-  font-size: 18px;
+  color: white;
+  font-size: 25px;
   margin: 0 0 5px 0;
 }
 
 .event-desc {
-  font-size: 14px;
+  font-size: 18px;
   color: var(--desc-color);
   line-height: 1.4;
   height: 38px;
@@ -121,6 +121,7 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-top: 10px;
+
 }
 
 .event-buttons button {
@@ -132,6 +133,7 @@ body {
   cursor: pointer;
   transition: background 0.3s ease;
   font-size: 13px;
+  
 }
 
 .event-buttons button:hover {
@@ -162,7 +164,7 @@ body {
 
 /* Page container for Events Page */
 .events-container {
-  background-color: #b58fff;
+  background-color: #c7b3ee;
   min-height: 100vh;
   margin: 0;
   padding: 0;
@@ -170,18 +172,23 @@ body {
 
 /* Spacer to avoid overlap with navbar */
 .header-spacer {
-  height: 50px;
-  background-color: #b58fff;
+  height: 30px;
+  background-color: #c7b3ee;
 }
 
 /* Header section */
 .events-header {
   background: linear-gradient(90deg, #4f2f8c, #190f2c, #4f2f8c);
-  color: #d63384;
-  padding: 30px 0;
+  padding: 40px 0;
   text-align: center;
   width: 100%;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+.events-header h2{
+  background: linear-gradient(90deg, #6f42c1, #d63384);
+  background-clip: text; /* Added */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .events-title {
@@ -191,9 +198,10 @@ body {
   letter-spacing: 1px;
 }
 
+
 /* Filter section */
 .filter-wrapper {
-  padding: 20px 40px;
+  padding: 20px 240px;
   display: flex;
   justify-content: start;
 }
@@ -207,8 +215,9 @@ body {
 
 .filter-label {
   font-weight: 600;
-  color: #d63384;
+  color: #2c1a40;
   font-size: 1.5rem;
+  font-weight: bolder;
 }
 
 .filter-item {
@@ -236,4 +245,8 @@ body {
 /* Performance Improvement: Hint browser to optimize image rendering */
 .event-image {
   will-change: transform;
+}
+span {
+  color:white;
+  font-weight: bold;
 }
