@@ -98,7 +98,7 @@ function EventDetails() {
 
       {/* Main content */}
       <div className="event-content">
-        <h1 className="event-title">{event.title}</h1>
+        <h1 className="eventd-title">{event.title}</h1>
         <div className="event-meta">
           <span className="badge">{event.category}</span>
           <p>📍 {event.location}</p>
