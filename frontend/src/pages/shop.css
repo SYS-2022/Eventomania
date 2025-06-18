@@ -1,0 +1,223 @@
+.events-container {
+    background: linear-gradient(to bottom, #e2c6f7, #f3e9ff);
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    padding-top: 40px;
+  }
+  
+  .events-header {
+    text-align: center;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #4f2f8c, #190f2c, #4f2f8c);
+    padding: 40px 0;
+    color: white;
+  }
+  
+  .header-title {
+    font-size: 2.5rem;
+    font-weight: bold;
+  }
+  
+  .shop-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 20px 40px;
+    flex-wrap: wrap;
+  }
+  
+  .search-box {
+    display: flex;
+    align-items: center;
+    background: #f1f1f1;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  }
+  
+  .search-box input {
+    border: none;
+    padding: 12px 16px;
+    font-size: 1rem;
+    outline: none;
+    background: transparent;
+    width: 350px;
+    height: 60px;
+  }
+  
+  .search-btn {
+    background-color: #d10063;
+    border: none;
+    padding: 12px 16px;
+    color: white;
+    font-size: 1.1rem;
+    cursor: pointer;
+    height: 60px;
+  }
+  
+  .search-btn:hover {
+    background-color: #490362;
+  }
+  
+  .cart-btn {
+    background-color: #218838;
+    padding: 14px 22px;
+    border: none;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+    cursor: pointer;
+    transition: all 0.3s ease;
+  }
+  
+  .cart-btn:hover {
+    background-color: #1e7e34;
+    transform: scale(1.07);
+  }
+  
+  .cart-badge {
+    background-color: #ff3d3d;
+    color: white;
+    font-size: 0.75rem;
+    padding: 3px 8px;
+    border-radius: 12px;
+    position: absolute;
+    top: -8px;
+    right: -10px;
+  }
+  
+  .event-container {
+    display: grid;
+    grid-template-columns: repeat(3, 450px);
+    gap: 25px;
+    justify-content: center;
+    padding: 20px 0;
+  }
+  
+  .event-card {
+    width: 430px;
+    height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+    background: #352154;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.3s ease;
+    color: white;
+    animation: popIn 0.5s ease;
+  }
+  
+  .event-card:hover {
+    transform: translateY(-8px);
+  }
+  
+  .event-image {
+    width: 100%;
+    flex: 1;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    min-height: 220px;
+  }
+  
+  .event-info-overlay {
+    position: absolute;
+    bottom: 8px;
+    width: 100%;
+    padding: 0 10px;
+    display: flex;
+    justify-content: flex-start;
+    font-size: 14px;
+  }
+  
+  .event-info-overlay .left {
+    background: #ff69b4; /* pink */
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: white;
+    font-weight: bold;
+    font-size: 1rem;
+    transition: background-color 0.3s ease;
+  }
+  
+  .event-info-overlay .left:hover {
+    background: #800080; /* purple */
+  }
+  
+  .event-content {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 50%;
+  }
+  
+  .event-title {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  
+  .event-desc {
+    font-size: 16px;
+    line-height: 1.8;
+    color: #eee;
+    margin-bottom: 20px;
+    min-height: 100px; /* Makes it feel filled */
+  }
+  
+  .event-buttons {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 10px;
+  }
+  
+  .add-to-cart-btn {
+    background: linear-gradient(to right, #ff69b4, #d10063);
+    color: white;
+    border: none;
+    padding: 16px 30px;
+    border-radius: 14px;
+    font-weight: bold;
+    font-size: 1.15rem;
+    cursor: pointer;
+    transition: background 0.4s ease, transform 0.3s ease;
+    animation: popIn 0.5s ease;
+  }
+  
+  .add-to-cart-btn:hover {
+    background: linear-gradient(to right, #800080, #4b0082); /* Pink to Purple */
+    transform: scale(1.1);
+  }
+  
+  /* Pop animation */
+  @keyframes popIn {
+    0% {
+      transform: scale(0.95);
+      opacity: 0;
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+  
+  /* Responsive */
+  @media screen and (max-width: 1440px) {
+    .event-container {
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    .event-card {
+      width: 100%;
+      max-width: 400px;
+      height: 450px;
+    }
+  }

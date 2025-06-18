@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useNavigate } from 'react-router-dom'; // ✅ Import useNavigate
+import { useNavigate } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
@@ -48,13 +48,13 @@ const eventData = [
   },
   {
     id: 5,
-   img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
-   title: "Mountain Adventure Trek",
-   desc: "Join us for an amazing mountain trekking experience.",
+    img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    title: "Mountain Adventure Trek",
+    desc: "Join us for an amazing mountain trekking experience.",
     date: "November 15, 2025",
     location: "Colorado",
     seats: 15,
-   category: "adventure"
+    category: "adventure"
   },
   {
     id: 6,
@@ -67,7 +67,6 @@ const eventData = [
     category: "seminar"
   }
 ];
-
 
 // Filter Events based on category and date
 const filterEvents = (events, category, selectedDate) => {
@@ -111,12 +110,12 @@ const Events = () => {
   const [category, setCategory] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
-  const navigate = useNavigate(); // ✅ useNavigate hook
+  const navigate = useNavigate();
 
   const filteredEvents = filterEvents(eventData, category, selectedDate);
 
   const handleViewDetails = (event) => {
-    navigate(`/events/${event.id}`); // ✅ Navigate to event details
+    navigate(`/events/${event.id}`);
   };
 
   return (
@@ -130,6 +129,7 @@ const Events = () => {
       <div className="filter-wrapper">
         <div className="filter-group">
           <span className="filter-label">Filter:</span>
+
           <div className="filter-item">
             <select
               className="form-select"
