@@ -8,26 +8,66 @@ import './events.css';
 const eventData = [
   {
     id: 1,
-    img: "https://images.pexels.com/photos/3184436/pexels-photo-3184436.jpeg?auto=compress&cs=tinysrgb&w=400",
-    title: "Startup Meetup",
-    desc: "Connect with startups. Explore new ideas.",
-    date: "March 10, 2025",
-    location: "San Francisco",
-    seats: 50,
+    img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    title: "Tech Innovators Summit",
+    desc: "Explore emerging tech trends with industry leaders.",
+    date: "July 20, 2025",
+    location: "Silicon Valley",
+    seats: 100,
     category: "conference"
   },
   {
     id: 2,
-    img: "https://images.pexels.com/photos/3321797/pexels-photo-3321797.jpeg?auto=compress&cs=tinysrgb&w=400",
-    title: "Creative Art Workshop",
-    desc: "Hands-on art session. Materials included.",
-    date: "April 18, 2025",
+    img: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    title: "Art & Creativity Workshop",
+    desc: "Unleash your artistic skills in this interactive workshop.",
+    date: "August 5, 2025",
     location: "New York",
-    seats: 30,
+    seats: 25,
     category: "workshop"
   },
-  // ... other events
+  {
+    id: 3,
+    img: "https://images.unsplash.com/photo-1531058020387-3be344556be6?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    title: "Digital Marketing Webinar",
+    desc: "Master digital marketing strategies from top experts.",
+    date: "September 12, 2025",
+    location: "Online",
+    seats: 200,
+    category: "webinar"
+  },
+  {
+    id: 4,
+    img: "https://images.unsplash.com/photo-1529243856184-fd5465488984?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    title: "Live Music Concert",
+    desc: "Experience an unforgettable night with live performances.",
+    date: "October 30, 2025",
+    location: "Los Angeles",
+    seats: 500,
+    category: "concert"
+  },
+  {
+    id: 5,
+   img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+   title: "Mountain Adventure Trek",
+   desc: "Join us for an amazing mountain trekking experience.",
+    date: "November 15, 2025",
+    location: "Colorado",
+    seats: 15,
+   category: "adventure"
+  },
+  {
+    id: 6,
+    img: "https://images.unsplash.com/photo-1573496267526-08a69e46a409?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
+    title: "Business Growth Seminar",
+    desc: "Learn how to scale and grow your business successfully.",
+    date: "December 3, 2025",
+    location: "Chicago",
+    seats: 80,
+    category: "seminar"
+  }
 ];
+
 
 // Filter Events based on category and date
 const filterEvents = (events, category, selectedDate) => {

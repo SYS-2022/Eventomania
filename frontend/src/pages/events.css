@@ -4,7 +4,7 @@
   --card-bg: #fff;
   --text-color: #333;
   --desc-color: #555;
-  
+
   --button-bg: #007bff;
   --button-hover: #0056b3;
 }
@@ -30,7 +30,7 @@ body {
 /* Event Cards Container */
 .event-container {
   display: grid;
-  grid-template-columns: repeat(3, 450px); /* 3 cards per row */
+  grid-template-columns: repeat(3, 450px);
   gap: 25px;
   justify-content: center;
   padding: 20px 0;
@@ -62,10 +62,12 @@ body {
 
 .event-image {
   width: 100%;
-  height: 60%;
+  flex: 1;
   background-size: cover;
   background-position: center;
   position: relative;
+  min-height: 200px;
+  will-change: transform;
 }
 
 .event-info-overlay {
@@ -98,22 +100,17 @@ body {
 }
 
 .event-title {
-  color: white;
+  color: white !important; /* Force title to white */
   font-size: 25px;
   margin: 0 0 5px 0;
 }
 
 .event-desc {
   font-size: 18px;
-  color: var(--desc-color);
-  line-height: 1.4;
-  height: 38px;
+  color: white !important; /* Force desc to white */
+  white-space: nowrap; /* One line only */
   overflow: hidden;
   text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
 }
 
 .event-buttons {
@@ -121,7 +118,6 @@ body {
   justify-content: space-between;
   align-items: center;
   margin-top: 10px;
-
 }
 
 .event-buttons button {
@@ -133,7 +129,6 @@ body {
   cursor: pointer;
   transition: background 0.3s ease;
   font-size: 13px;
-  
 }
 
 .event-buttons button:hover {
@@ -184,9 +179,9 @@ body {
   width: 100%;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
 }
-.events-header h2{
+.events-header h2 {
   background: linear-gradient(90deg, #6f42c1, #d63384);
-  background-clip: text; /* Added */
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -196,8 +191,8 @@ body {
   font-weight: 700;
   font-size: 2.5rem;
   letter-spacing: 1px;
+  color: white;
 }
-
 
 /* Filter section */
 .filter-wrapper {
@@ -242,11 +237,7 @@ body {
   transform: scale(1.05);
 }
 
-/* Performance Improvement: Hint browser to optimize image rendering */
-.event-image {
-  will-change: transform;
-}
 span {
-  color:white;
+  color: white;
   font-weight: bold;
 }
