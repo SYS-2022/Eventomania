@@ -1,6 +1,7 @@
 import {BrowserRouter, Router, Routes , Route} from "react-router-dom"
 import Home from "./pages/home.jsx";
 import Events from "./pages/events.jsx";
+import EventDetails from "./pages/eventDetails.jsx";
 import About from "./pages/about.jsx";
 import Shop from "./pages/shop.jsx";
 import Nav from "./components/navbar.jsx";
@@ -16,6 +17,7 @@ function App() {
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/events" element={<Events />} />
+        <Route path="/events/:id" element={<EventDetails />} />
         <Route path="/shop" element={<Shop />} />
         <Route path="/login" element={<AdminLogin />} />
       </Routes>
