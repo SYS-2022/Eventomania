@@ -101,7 +101,7 @@ body {
 
 .event-title {
   color: white !important; /* Force title to white */
-  font-size: 25px;
+  font-size: 20px;
   margin: 0 0 5px 0;
 }
 
@@ -186,10 +186,10 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-.events-title {
+.header-title {
   margin: 0;
   font-weight: 700;
-  font-size: 2rem;
+  font-size: 2.5rem;
   letter-spacing: 1px;
   color: white;
 }

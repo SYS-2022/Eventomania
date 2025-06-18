@@ -97,7 +97,7 @@ const EventCard = React.memo(({ event, onViewDetails }) => (
       </div>
     </div>
     <div className="event-content">
-      <h3 className="event-title">{event.title}</h3>
+      <h6 className="event-title">{event.title}</h6>
       <p className="event-desc">{event.desc}</p>
       <div className="event-buttons">
         <button onClick={() => onViewDetails(event)}>View Details</button>
@@ -123,7 +123,7 @@ const Events = () => {
     <div className="events-container">
       <div className="header-spacer"></div>
       <div className="events-header">
-        <h2 className="events-title">Discover Inspiring Events</h2>
+        <h2 className="header-title">Discover Inspiring Events</h2>
       </div>
 
       {/* Filter Section */}
