@@ -20,10 +20,18 @@ body, .home-page {
   object-fit: cover;
   height: 100%;
   width: 100%;
-  filter: brightness(75%);
+  filter: brightness(55%);
 }
 
-
+.carousel-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
 
 .carousel-caption-wrapper {
   position: absolute;
@@ -43,20 +51,13 @@ body, .home-page {
   max-width: 55%;
   pointer-events: all;
   color: #ffffff;
-}
-
-.caption-left {
-  text-align: center;
+  position: relative;
+  z-index: 2;
 }
 
 .caption-center {
   text-align: center;
   margin: 0 auto;
-}
-
-.caption-right {
-  text-align: right;
-  margin-left: auto;
 }
 
 .carousel-caption a.btn {
@@ -97,7 +98,7 @@ body, .home-page {
 }
 
 .btn-light:hover {
-  background-color: #d9c2ff;
+  background-color: #b58fff;
   color: #2c1a40;
 }
 
@@ -119,10 +120,54 @@ body, .home-page {
   box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
 }
 
+/* ========== Portfolio Section ========== */
+.portfolio-section {
+  position: relative;
+  width: 100%;
+  height: 500px;
+  background-image: url('https://images.unsplash.com/photo-1618213837072-dfd7fa7c9ec6?auto=format&fit=crop&w=1600&q=80');
+  background-size: cover;
+  background-position: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.portfolio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  background-color: rgba(0, 0, 0, 0.6);
+  z-index: 1;
+}
+
+.portfolio-content {
+  z-index: 2;
+  padding: 0 20px;
+}
+
+.portfolio-content h1 {
+  font-size: 3rem;
+  font-weight: bold;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+.portfolio-content p {
+  font-size: 1.2rem;
+  max-width: 800px;
+  margin: 0 auto;
+  color: #e0cfff;
+}
+
 /* ========== Custom Cards Section ========== */
 #custom-cards {
   margin-top: 0;
-  background-color: #9580be;
+  background-color: #b58fff;
   padding: 40px 0 60px;
   border-top: none;
 }
@@ -136,14 +181,6 @@ body, .home-page {
   background: none !important;
   border: none !important;
   box-shadow: none !important;
-}
-
-#custom-cards h2::after {
-  content: none;
-}
-
-#custom-cards hr {
-  display: none;
 }
 
 .card-cover {
@@ -161,21 +198,6 @@ body, .home-page {
 
 .text-shadow-1 {
   text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.9);
-}
-
-.card .list-unstyled li {
-  display: flex;
-  align-items: center;
-  font-size: 0.875rem;
-  color: #ffffff;
-}
-
-.card .list-unstyled li small {
-  font-weight: 500;
-}
-
-.card .list-unstyled img {
-  border: 2px solid #0b0b0b;
 }
 
 /* ========== CardItem Section ========== */
@@ -217,13 +239,12 @@ body, .home-page {
   margin: 0 auto 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
   border: 3px solid #b58fff;
-}
-
-.carditem-icon img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b58fff;
+  font-size: 2rem;
+  font-weight: bold;
 }
 
 .carditem-box h4 {
@@ -253,6 +274,258 @@ body, .home-page {
   background-color: #b58fff;
   color: #2c1a40;
 }
+/* ====== Portfolio Section ====== */
+.portfolio-section {
+  position: relative;
+  background-image: url('https://media.kensingtontours.com/image/upload/g_auto,f_auto,q_auto,w_1366,h_768,c_fill/kt/live/cms/stories/wpblogs/visit-thailands-festival-lights/Thailand3');
+  background-size: cover;
+  background-position: center;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding-top: 80px;
+  padding-bottom: 150px; /* 🧠 This creates proper gap between portfolio and next section */
+  margin-bottom: 0; /* ensure no conflicting gap */
+}
+
+
+
+.portfolio-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5); /* made it slightly darker for text visibility */
+  z-index: 1;
+}
+
+
+.portfolio-text {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  padding: 0 20px;
+}
+
+.portfolio-text h2 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #f4eaff;
+  margin-bottom: 25px;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.portfolio-text p {
+  font-size: 1.4rem;
+  color: #f0e6ff;
+  line-height: 1.7;
+  text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.6);
+}
+/* ====== Gallery Section ====== */
+.gallery-section {
+  background: #2c1a40;
+  padding: 80px 30px;
+  padding-top: 100px; /* spacing from portfolio */
+  padding-bottom: 60px;
+ /* spacing for How We Work */
+}
+
+.gallery-section h2 {
+  font-size: 3rem;
+  margin-bottom: 40px;
+  font-weight: 700;
+  text-align: center;
+  color: #f0e6ff;
+}
+
+.gallery-section h2 span {
+  color: goldenrod;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+
+.gallery-grid img {
+  width: 100%;
+  height: 250px; /* Fixed uniform height */
+  object-fit: cover; /* Crop image to fit while keeping aspect ratio */
+  border-radius: 12px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.gallery-grid img:hover {
+  transform: scale(1.03);
+}
+
+
+/* ====== How We Work Section ====== */
+.howwework-section {
+  background: linear-gradient(to bottom right, #430798, #e464dd);
+  padding: 60px 30px 120px;
+ text-align: center;
+  color: white;
+}
+
+.howwework-section h3 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 35px;
+  color: #f4eaff;
+  text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+}
+
+.howwework-section p {
+  font-size: 1.45rem;
+  max-width: 950px;
+  margin: 0 auto 50px;
+  line-height: 1.9;
+  color: #f0dfff;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.watch-btn {
+  background-color: #eb0e45;
+  color: white;
+  border: none;
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: bold;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(247, 1, 63, 0.3);
+}
+
+.watch-btn:hover {
+  background-color: #652edd; /* purple hover */
+  box-shadow: 0 10px 30px rgba(123, 77, 219, 0.5);
+  transform: translateY(-2px);
+}
+/* ========== Contact Section ========== */
+.contact-section {
+  background: linear-gradient(to bottom right, #2c1a40, #1b1326);
+  padding: 100px 30px 60px;
+  color: #f0e6ff;
+  
+}
+
+.contact-heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.contact-heading h2 {
+  font-size: 3rem;
+  font-weight: 700;
+  border-bottom: 4px solid #eb0e45;
+  display: inline-block;
+  padding-bottom: 8px;
+}
+
+.contact-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-left {
+  flex: 1 1 350px;
+  max-width: 400px;
+  border: 2px solid #ffffff;
+  border-radius: 16px;
+  padding: 30px 20px; /* top-bottom + left-right padding */
+
+ 
+  align-self: flex-start; /* ✅ keeps it shorter than right side */
+}
+
+.contact-left h3 {
+  font-size: 2.5rem;
+  margin-top: 20px;
+  color: #f4eaff;
+}
+
+.contact-logo {
+  width: 180px;
+  margin-bottom: 20px;
+}
+
+.contact-left p {
+  font-size: 1.3rem;
+  margin-bottom: 20px;
+  color: #ccc;
+}
+
+.contact-right {
+  flex: 1 1 400px;
+  max-width: 500px;
+}
+
+.contact-right h3 {
+  font-size: 1.6rem;
+  font-weight: bold;
+  margin-bottom: 20px;
+  color: #f4eaff;
+}
+
+.contact-right label {
+  display: block;
+  margin-top: 16px;
+  font-weight: 600;
+  font-size: 1.6rem;
+  color: #ccc;
+}
+
+.contact-right input,
+.contact-right textarea {
+  width: 100%;
+  padding: 12px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #eee;
+  color: #2c1a40;
+  font-size: 1.5rem;
+}
+
+.send-btn {
+  margin-top: 24px;
+  background: #eb0e45;
+  color: #fff;
+  padding: 18px 36px;       
+  border: none;
+  border-radius: 12px;       
+  font-weight: 600;
+  font-size: 1.25rem;       
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(247, 1, 63, 0.4); 
+  transition: all 0.3s ease;
+}
+
+
+.send-btn:hover {
+  background: #652edd;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(123, 77, 219, 0.5);
+}
+
+
+
 
 /* ========== Responsive Styles ========== */
 @media (max-width: 768px) {
