@@ -1,6 +1,8 @@
 import React from 'react';
 import './shop.css';
 import { useCart } from "../pages/CartContext"; // fixed import path
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 const shopItems = [
   {
@@ -68,7 +70,18 @@ const ShopCard = ({ item }) => {
         <p className="event-desc">{item.desc}</p>
         <div className="event-buttons">
           {quantity === 0 ? (
-            <button className="add-to-cart-btn" onClick={() => addToCart(item)}>
+            <button className="add-to-cart-btn" onClick={() => {
+              addToCart(item);
+              toast.success(`✔ ${item.title} added to cart! 🛒`, {
+                position: "top-right",
+                autoClose: 3000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+              });
+            }}>
               Add To Cart <i className="fas fa-shopping-cart"></i>
             </button>
           ) : (
@@ -110,6 +123,9 @@ const Shop = () => {
           <ShopCard key={item.id} item={item} />
         ))}
       </div>
+
+      {/* ToastContainer for pop-up */}
+      <ToastContainer />
     </div>
   );
 };
