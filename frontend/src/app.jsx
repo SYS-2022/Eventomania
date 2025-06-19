@@ -7,7 +7,8 @@ import Shop from "./pages/shop.jsx";
 import Nav from "./components/navbar.jsx";
 import Footer from "./components/footer.jsx";
 import AdminLogin from "./pages/adminlogin.jsx";
-import { CartProvider } from "./pages/CartContext"; // fixed import (was previously cardcontent)
+import { CartProvider } from "./pages/CartContext.jsx";
+import Cart from "./pages/cart.jsx"; // ✅ This was missing
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
           <Route path="/events/:id" element={<EventDetails />} />
           <Route path="/shop" element={<Shop />} />
           <Route path="/login" element={<AdminLogin />} />
+          <Route path="/cart" element={<Cart />} />
         </Routes>
         <Footer />
       </BrowserRouter>

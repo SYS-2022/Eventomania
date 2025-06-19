@@ -264,14 +264,14 @@ function ContactSection() {
          
           <h3>Address</h3>
           <p><strong>+880 1682 872654</strong><br />Book online or call</p>
-          <p><strong>contact@dreamcraft.com</strong><br />Send us an email or use contact form</p>
-          <p><strong>Our address</strong><br />Banani, Dhaka<br />Bangladesh</p>
+          <p><strong>contact@EventManager.com</strong><br />Send us an email or use contact form</p>
+          <p><strong>Our address</strong><br />Bangalore, Karnataka<br />India</p>
         </div>
         <div className="contact-right">
           <h3>SEND US A MESSAGE</h3>
           <form>
             <label>Your email</label>
-            <input type="email" placeholder="name@dreamcraft.com" required />
+            <input type="email" placeholder="Enter your email" required />
 
             <label>Subject</label>
             <input type="text" placeholder="Let us know how we can help you" required />

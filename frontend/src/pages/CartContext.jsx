@@ -34,8 +34,16 @@ export function CartProvider({ children }) {
     });
   };
 
+  const removeFromCart = (id) => {
+  setCart((prev) => {
+    const updated = { ...prev };
+    delete updated[id];
+    return updated;
+  });
+};
+
   return (
-    <CartContext.Provider value={{ cart, addToCart, increaseQuantity, decreaseQuantity }}>
+    <CartContext.Provider value={{ cart, addToCart, increaseQuantity, decreaseQuantity , removeFromCart }}>
       {children}
     </CartContext.Provider>
   );

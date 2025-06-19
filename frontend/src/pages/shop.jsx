@@ -3,6 +3,7 @@ import './shop.css';
 import { useCart } from "../pages/CartContext"; // fixed import path
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import { useNavigate } from 'react-router-dom';
 
 const shopItems = [
   {
@@ -100,6 +101,7 @@ const ShopCard = ({ item }) => {
 const Shop = () => {
   const { cart } = useCart();
   const totalItemsInCart = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+  const navigate = useNavigate();
 
   return (
     <div className="events-container">
@@ -112,7 +114,7 @@ const Shop = () => {
           <input type="text" placeholder="Search by name" />
           <button className="search-btn"><i className="fas fa-search"></i></button>
         </div>
-        <button className="cart-btn">
+        <button className="cart-btn" onClick={() => navigate('/cart')}>
           <i className="fas fa-shopping-cart"></i> My Cart 
           <span className="cart-badge">{totalItemsInCart}</span>
         </button>
