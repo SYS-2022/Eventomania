@@ -1,5 +1,6 @@
 import React from 'react';
 import './shop.css';
+import { useCart } from "../pages/CartContext"; // fixed import path
 
 const shopItems = [
   {
@@ -45,33 +46,48 @@ const shopItems = [
     desc: 'From floral archways to elegant table settings — make your event classy and unforgettable.',
   },
 ];
-const ShopCard = ({ item }) => (
-  <div className="event-card">
-    <div
-      className="event-image"
-      style={{ backgroundImage: `url(${item.img})` }}
 
-    >
-      <div className="event-info-overlay">
-      <div className="left">
-  <i className="fas fa-tag"></i> ₹{item.price.toFixed(2)}
-</div>
+const ShopCard = ({ item }) => {
+  const { cart, addToCart, increaseQuantity, decreaseQuantity } = useCart();
+  const quantity = cart[item.id] || 0;
+
+  return (
+    <div className="event-card">
+      <div
+        className="event-image"
+        style={{ backgroundImage: `url(${item.img})` }}
+      >
+        <div className="event-info-overlay">
+          <div className="left">
+            <i className="fas fa-tag"></i> ₹{item.price.toFixed(2)}
+          </div>
+        </div>
+      </div>
+      <div className="event-content">
+        <h3 className="event-title">{item.title}</h3>
+        <p className="event-desc">{item.desc}</p>
+        <div className="event-buttons">
+          {quantity === 0 ? (
+            <button className="add-to-cart-btn" onClick={() => addToCart(item)}>
+              Add To Cart <i className="fas fa-shopping-cart"></i>
+            </button>
+          ) : (
+            <div className="quantity-controls">
+              <button className="quantity-btn" onClick={() => decreaseQuantity(item.id)}>-</button>
+              <span className="quantity-number">{quantity}</span>
+              <button className="quantity-btn" onClick={() => increaseQuantity(item.id)}>+</button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
-    <div className="event-content">
-      <h3 className="event-title">{item.title}</h3>
-      <p className="event-desc">{item.desc}</p>
-      <div className="event-buttons">
-        <button className="add-to-cart-btn">
-          Add To Cart <i className="fas fa-shopping-cart"></i>
-        </button>
-      </div>
-    </div>
-  </div>
-);
-
+  );
+};
 
 const Shop = () => {
+  const { cart } = useCart();
+  const totalItemsInCart = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+
   return (
     <div className="events-container">
       <div className="events-header">
@@ -84,7 +100,8 @@ const Shop = () => {
           <button className="search-btn"><i className="fas fa-search"></i></button>
         </div>
         <button className="cart-btn">
-          <i className="fas fa-shopping-cart"></i> My Cart <span className="cart-badge">0</span>
+          <i className="fas fa-shopping-cart"></i> My Cart 
+          <span className="cart-badge">{totalItemsInCart}</span>
         </button>
       </div>
 
