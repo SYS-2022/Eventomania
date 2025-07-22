@@ -157,7 +157,7 @@ const Events = () => {
           </div>
 
           <button
-            className={`apply-btn ${isHovered ? 'hovered' : ''}`}
+            className={`Apply-btn ${isHovered ? 'hovered' : ''}`}
             onMouseEnter={() => setIsHovered(true)}
             onMouseLeave={() => setIsHovered(false)}
           >
