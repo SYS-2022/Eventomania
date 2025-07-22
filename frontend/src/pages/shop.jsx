@@ -53,14 +53,13 @@ const shopItems = [
 const ShopCard = ({ item }) => {
   const { cart, addToCart, increaseQuantity, decreaseQuantity } = useCart();
   const quantity = cart[item.id] || 0;
+  const role = localStorage.getItem("role");
 
   return (
     <div className="event-card">
       <div className="event-image" style={{ backgroundImage: `url(${item.img})` }}>
         <div className="event-info-overlay">
-          <div className="left">
-            ₹{item.price.toFixed(2)}
-          </div>
+          <div className="left">₹{item.price.toFixed(2)}</div>
         </div>
       </div>
       <div className="event-content">
@@ -68,21 +67,19 @@ const ShopCard = ({ item }) => {
         <p className="event-desc">{item.desc}</p>
         <div className="event-buttons">
           {quantity === 0 ? (
-            <button className="add-to-cart-btn" onClick={() => {
-              addToCart(item);
-              toast.success(` ${item.title} added to cart! 🛒`, {
-                icon: '✅',
-                position: "top-right",
-                autoClose: 3000,
-                hideProgressBar: false,
-                closeOnClick: true,
-                pauseOnHover: true,
-                draggable: true,
-                progressClassName: "toast-progress", // ← custom class here
-                transition: Slide
-              });
-            }}>
-              Add To Cart <i className="fas fa-shopping-cart"></i>
+            <button
+              className="add-to-cart-btn"
+              onClick={() => {
+                addToCart(item);
+                toast.success(`${item.title} added to cart! 🛒`, {
+                  icon: '✅',
+                  position: "top-right",
+                  autoClose: 3000,
+                  transition: Slide
+                });
+              }}
+            >
+              Add To Cart
             </button>
           ) : (
             <div className="quantity-controls">
@@ -90,6 +87,15 @@ const ShopCard = ({ item }) => {
               <span className="quantity-number">{quantity}</span>
               <button className="quantity-btn" onClick={() => increaseQuantity(item.id)}>+</button>
             </div>
+          )}
+
+          {role === "admin" ? (
+            <>
+              <button className="shop-admin-btn">Edit</button>
+              <button className="shop-admin-btn">Delete</button>
+            </>
+          ) : (
+            <button className="view-details-btn">View Details</button>
           )}
         </div>
       </div>
@@ -101,20 +107,14 @@ const Shop = () => {
   const { cart } = useCart();
   const totalItemsInCart = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
   const navigate = useNavigate();
-
   const [searchTerm, setSearchTerm] = useState('');
   const [filteredItems, setFilteredItems] = useState(shopItems);
 
   const handleSearch = () => {
-    const term = searchTerm.toLowerCase();
-    const results = shopItems.filter(item => item.title.toLowerCase().includes(term));
+    const results = shopItems.filter(item =>
+      item.title.toLowerCase().includes(searchTerm.toLowerCase())
+    );
     setFilteredItems(results);
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === 'Enter') {
-      handleSearch();
-    }
   };
 
   return (
@@ -130,17 +130,26 @@ const Shop = () => {
             placeholder="Search by name"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            onKeyDown={handleKeyDown} // ← added Enter trigger
+            onKeyDown={(e) => e.key === "Enter" && handleSearch()}
           />
           <button className="search-btn" onClick={handleSearch}>
             <i className="fas fa-search"></i>
           </button>
         </div>
-        <button className="cart-btn custom-cart-btn" onClick={() => navigate('/cart')}>
+
+        <button className="cart-btn" onClick={() => navigate('/cart')}>
           <i className="fas fa-shopping-cart"></i> My Cart
           <span className="cart-badge">{totalItemsInCart}</span>
         </button>
       </div>
+
+      {localStorage.getItem("role") === "admin" && (
+        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
+          <button className="add-event-btn" onClick={() => navigate("/addshop")}>
+            + Add New Shop Item
+          </button>
+        </div>
+      )}
 
       <div className="event-container">
         {filteredItems.map((item) => (

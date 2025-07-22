@@ -178,6 +178,8 @@
     justify-content: space-between;
     align-items: center;
     margin-top: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
 .add-to-cart-btn {
@@ -257,9 +259,44 @@
 
 /* ✅ Custom Toast Styling */
 .Toastify__toast--success svg path {
-    fill: #a54bd3 !important; /* Purple tick */
+    fill: #a54bd3 !important;
 }
 
 .Toastify__progress-bar--success {
-    background: linear-gradient(to right, #a54bd3, #ff69b4) !important; /* Purple-pink progress bar */
+    background: linear-gradient(to right, #a54bd3, #ff69b4) !important;
+}
+
+/* ✅ Admin Buttons with Matching Gradient */
+.edit-btn, .delete-btn, .view-details-btn {
+    background: linear-gradient(to right, #a54bd3, #ff69b4);
+    color: white;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.edit-btn:hover, .delete-btn:hover, .view-details-btn:hover {
+    background: linear-gradient(to right, #800080, #4b0082);
+    transform: scale(1.05);
+}
+
+/* ✅ Add Event Button (Gradient like Add to Cart) */
+.add-event-btn {
+    margin-top: 30px;
+    background: linear-gradient(to right, #ff69b4, #d10063);
+    color: white;
+    padding: 14px 24px;
+    font-size: 1.05rem;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.2s ease, background 0.3s ease;
+}
+
+.add-event-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(to right, #800080, #4b0082);
 }
