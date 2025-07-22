@@ -241,3 +241,19 @@
     color: white;
     font-weight: bold;
   }
+
+  .add-event-btn {
+  margin-left: 1rem;
+  padding: 8px 16px;
+  background-color: #6f42c1;
+  border: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.add-event-btn:hover {
+  background-color: #d63384;
+}

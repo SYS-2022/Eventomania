@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
@@ -79,8 +79,8 @@ const filterEvents = (events, category, selectedDate) => {
   });
 };
 
-// Memoized Event Card Component for Performance
-const EventCard = React.memo(({ event, onViewDetails }) => (
+// Memoized Event Card Component
+const EventCard = React.memo(({ event, onViewDetails, userRole }) => (
   <div className="event-card">
     <div
       className="event-image"
@@ -101,6 +101,12 @@ const EventCard = React.memo(({ event, onViewDetails }) => (
       <div className="event-buttons">
         <button onClick={() => onViewDetails(event)}>View Details</button>
         <span>Seats: {event.seats}</span>
+        {userRole === 'admin' && (
+          <>
+            <button className="edit-btn">Edit</button>
+            <button className="delete-btn">Delete</button>
+          </>
+        )}
       </div>
     </div>
   </div>
@@ -108,9 +114,15 @@ const EventCard = React.memo(({ event, onViewDetails }) => (
 
 const Events = () => {
   const [category, setCategory] = useState('');
+  const [userRole, setUserRole] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
   const navigate = useNavigate();
+
+  useEffect(() => {
+    const role = localStorage.getItem('role');
+    setUserRole(role);
+  }, []);
 
   const filteredEvents = filterEvents(eventData, category, selectedDate);
 
@@ -126,50 +138,67 @@ const Events = () => {
       </div>
 
       {/* Filter Section */}
-      <div className="filter-wrapper">
-        <div className="filter-group">
-          <span className="filter-label">Filter:</span>
+      {/* Filter Section */}
+<div className="filter-wrapper">
+  <div className="filter-group">
+    <span className="filter-label">Filter:</span>
 
-          <div className="filter-item">
-            <select
-              className="form-select"
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-            >
-              <option value="">All Categories</option>
-              <option value="conference">Conference</option>
-              <option value="workshop">Workshop</option>
-              <option value="webinar">Webinar</option>
-              <option value="concert">Concert</option>
-              <option value="adventure">Adventure</option>
-              <option value="seminar">Seminar</option>
-            </select>
-          </div>
+    <div className="filter-item">
+      <select
+        className="form-select"
+        value={category}
+        onChange={(e) => setCategory(e.target.value)}
+      >
+        <option value="">All Categories</option>
+        <option value="conference">Conference</option>
+        <option value="workshop">Workshop</option>
+        <option value="webinar">Webinar</option>
+        <option value="concert">Concert</option>
+        <option value="adventure">Adventure</option>
+        <option value="seminar">Seminar</option>
+      </select>
+    </div>
 
-          <div className="filter-item">
-            <DatePicker
-              selected={selectedDate}
-              onChange={(date) => setSelectedDate(date)}
-              className="form-control"
-              placeholderText="Choose a date"
-              dateFormat="MMMM d, yyyy"
-            />
-          </div>
+    <div className="filter-item">
+      <DatePicker
+        selected={selectedDate}
+        onChange={(date) => setSelectedDate(date)}
+        className="form-control"
+        placeholderText="Choose a date"
+        dateFormat="MMMM d, yyyy"
+      />
+    </div>
 
-          <button
-            className={`Apply-btn ${isHovered ? 'hovered' : ''}`}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={() => setIsHovered(false)}
-          >
-            Apply Filters
-          </button>
-        </div>
-      </div>
+    <button
+      className={`Apply-btn ${isHovered ? 'hovered' : ''}`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+    >
+      Apply Filters
+    </button>
+
+    {/* Add Event Button – Visible only to Admin */}
+    {userRole === 'admin' && (
+      <button
+        className="add-event-btn"
+        onClick={() => navigate('/add-event')} // You can change this to open a modal if you prefer
+      >
+        Add Event
+      </button>
+    )}
+  </div>
+</div>
+
 
       {/* Event Cards */}
       <div className="event-container">
-        {filteredEvents.map((event, index) => (
-          <EventCard event={event} key={index} onViewDetails={handleViewDetails} />
+        {filteredEvents.map((event) => (
+          <EventCard
+            key={event.id}
+            event={event}
+            onViewDetails={handleViewDetails}
+            userRole={userRole}
+          />
         ))}
       </div>
     </div>

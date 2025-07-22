@@ -112,11 +112,13 @@ function Nav() {
                 </li>
               </ul>
               <div className="d-lg-flex col-lg-1 justify-content-lg-center mt-3 mt-lg-0">
-                <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
-                  Login
-                </button>
-              </div>
-            </div>
+                <Link to ="/login">
+                  <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
+                    Login
+                  </button>
+                </Link>
+              </div>               
+             </div>
           </div>
         </div>
       </nav>
