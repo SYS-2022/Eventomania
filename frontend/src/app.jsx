@@ -9,13 +9,13 @@ import Footer from "./components/footer.jsx";
 import AdminLogin from "./pages/adminlogin.jsx";
 import { CartProvider } from "./pages/CartContext.jsx";
 import Cart from "./pages/cart.jsx";
-import ScrollToTop from "./components/ScrollToTop"; // ✅ Import
+import ScrollToTop from "./components/ScrollToTop";
+import AddEvent from "./pages/AddEvent.jsx";
 
 function App() {
   return (
     <CartProvider>
       <BrowserRouter>
-        {/* ✅ Add this */}
         <ScrollToTop />
         <Nav />
         <Routes>
@@ -26,6 +26,7 @@ function App() {
           <Route path="/shop" element={<Shop />} />
           <Route path="/login" element={<AdminLogin />} />
           <Route path="/cart" element={<Cart />} />
+          <Route path="/add-event" element={<AddEvent />} />
         </Routes>
         <Footer />
       </BrowserRouter>
