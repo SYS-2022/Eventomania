@@ -53,6 +53,9 @@
     font-size: 1.1rem;
     cursor: pointer;
     height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .search-btn:hover {
@@ -60,7 +63,7 @@
 }
 
 .cart-btn {
-    background-color: #218838;
+    background: linear-gradient(to right, #ff69b4, #d10063);
     padding: 14px 22px;
     border: none;
     border-radius: 12px;
@@ -74,7 +77,7 @@
 }
 
 .cart-btn:hover {
-    background-color: #1e7e34;
+    background: linear-gradient(to right, #800080, #4b0082);
     transform: scale(1.07);
 }
 
@@ -135,7 +138,7 @@
 }
 
 .event-info-overlay .left {
-    background: #ff69b4; /* pink */
+    background: #ff69b4;
     padding: 6px 12px;
     border-radius: 6px;
     color: white;
@@ -145,7 +148,7 @@
 }
 
 .event-info-overlay .left:hover {
-    background: #800080; /* purple */
+    background: #800080;
 }
 
 .event-content {
@@ -177,7 +180,6 @@
     margin-top: 10px;
 }
 
-/* Add To Cart Button */
 .add-to-cart-btn {
     background: linear-gradient(to right, #ff69b4, #d10063);
     color: white;
@@ -196,7 +198,6 @@
     transform: scale(1.1);
 }
 
-/* Quantity Controls */
 .quantity-controls {
     display: flex;
     align-items: center;
@@ -224,7 +225,6 @@
     color: #fff;
 }
 
-/* Pop animation */
 @keyframes popIn {
     0% {
         transform: scale(0.95);
@@ -234,16 +234,6 @@
         transform: scale(1);
         opacity: 1;
     }
-}
-
-/* Added Message (Green tick + Cart text) */
-.added-msg {
-    margin-top: 8px;
-    display: flex;
-    align-items: center;
-    gap: 5px;
-    color: green;
-    font-size: 14px;
 }
 
 /* Responsive */
@@ -259,4 +249,17 @@
         max-width: 400px;
         height: 450px;
     }
+
+    .search-box input {
+        width: 220px;
+    }
+}
+
+/* ✅ Custom Toast Styling */
+.Toastify__toast--success svg path {
+    fill: #a54bd3 !important; /* Purple tick */
+}
+
+.Toastify__progress-bar--success {
+    background: linear-gradient(to right, #a54bd3, #ff69b4) !important; /* Purple-pink progress bar */
 }

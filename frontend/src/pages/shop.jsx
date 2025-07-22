@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import './shop.css';
-import { useCart } from "../pages/CartContext"; // fixed import path
-import { ToastContainer, toast } from 'react-toastify';
+import { useCart } from "../pages/CartContext";
+import { ToastContainer, toast, Slide } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from 'react-router-dom';
 
@@ -56,13 +56,10 @@ const ShopCard = ({ item }) => {
 
   return (
     <div className="event-card">
-      <div
-        className="event-image"
-        style={{ backgroundImage: `url(${item.img})` }}
-      >
+      <div className="event-image" style={{ backgroundImage: `url(${item.img})` }}>
         <div className="event-info-overlay">
           <div className="left">
-            <i className="fas fa-tag"></i> ₹{item.price.toFixed(2)}
+            ₹{item.price.toFixed(2)}
           </div>
         </div>
       </div>
@@ -73,14 +70,16 @@ const ShopCard = ({ item }) => {
           {quantity === 0 ? (
             <button className="add-to-cart-btn" onClick={() => {
               addToCart(item);
-              toast.success(`✔ ${item.title} added to cart! 🛒`, {
+              toast.success(` ${item.title} added to cart! 🛒`, {
+                icon: '✅',
                 position: "top-right",
                 autoClose: 3000,
                 hideProgressBar: false,
                 closeOnClick: true,
                 pauseOnHover: true,
                 draggable: true,
-                progress: undefined,
+                progressClassName: "toast-progress", // ← custom class here
+                transition: Slide
               });
             }}>
               Add To Cart <i className="fas fa-shopping-cart"></i>
@@ -103,6 +102,21 @@ const Shop = () => {
   const totalItemsInCart = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
   const navigate = useNavigate();
 
+  const [searchTerm, setSearchTerm] = useState('');
+  const [filteredItems, setFilteredItems] = useState(shopItems);
+
+  const handleSearch = () => {
+    const term = searchTerm.toLowerCase();
+    const results = shopItems.filter(item => item.title.toLowerCase().includes(term));
+    setFilteredItems(results);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter') {
+      handleSearch();
+    }
+  };
+
   return (
     <div className="events-container">
       <div className="events-header">
@@ -111,22 +125,29 @@ const Shop = () => {
 
       <div className="shop-controls">
         <div className="search-box">
-          <input type="text" placeholder="Search by name" />
-          <button className="search-btn"><i className="fas fa-search"></i></button>
+          <input
+            type="text"
+            placeholder="Search by name"
+            value={searchTerm}
+            onChange={(e) => setSearchTerm(e.target.value)}
+            onKeyDown={handleKeyDown} // ← added Enter trigger
+          />
+          <button className="search-btn" onClick={handleSearch}>
+            <i className="fas fa-search"></i>
+          </button>
         </div>
-        <button className="cart-btn" onClick={() => navigate('/cart')}>
-          <i className="fas fa-shopping-cart"></i> My Cart 
+        <button className="cart-btn custom-cart-btn" onClick={() => navigate('/cart')}>
+          <i className="fas fa-shopping-cart"></i> My Cart
           <span className="cart-badge">{totalItemsInCart}</span>
         </button>
       </div>
 
       <div className="event-container">
-        {shopItems.map((item) => (
+        {filteredItems.map((item) => (
           <ShopCard key={item.id} item={item} />
         ))}
       </div>
 
-      {/* ToastContainer for pop-up */}
       <ToastContainer />
     </div>
   );
