@@ -51,10 +51,16 @@ function Nav() {
           .offcanvas-header {
             border-bottom: 1px solid #444;
           }
+          .sticky-top {
+            top: 0;
+            z-index: 1030;
+            background: linear-gradient(to bottom right, #1b1326, #2c1a40);
+          }
+
         `}
       </style>
 
-      <nav className="navbar navbar-expand-lg navbar-dark py-4 shadow-sm" aria-label="Offcanvas navbar large">
+      <nav className="sticky-top navbar navbar-expand-lg navbar-dark py-4 shadow-sm" aria-label="Offcanvas navbar large">
         <div className="container-fluid px-4">
           <Link className="navbar-brand fs-2 fw-bold text-gradient" to="/">
             EventManager

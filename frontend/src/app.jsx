@@ -8,12 +8,15 @@ import Nav from "./components/navbar.jsx";
 import Footer from "./components/footer.jsx";
 import AdminLogin from "./pages/adminlogin.jsx";
 import { CartProvider } from "./pages/CartContext.jsx";
-import Cart from "./pages/cart.jsx"; // ✅ This was missing
+import Cart from "./pages/cart.jsx";
+import ScrollToTop from "./components/ScrollToTop"; // ✅ Import
 
 function App() {
   return (
     <CartProvider>
       <BrowserRouter>
+        {/* ✅ Add this */}
+        <ScrollToTop />
         <Nav />
         <Routes>
           <Route path="/" element={<Home />} />
