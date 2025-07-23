@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import DatePicker from 'react-datepicker';
 import 'react-datepicker/dist/react-datepicker.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
-import './events.css';
+import '../styles/events.css';
 
 const EventCard = React.memo(({ event, onViewDetails, userRole }) => (
   <div className="event-card">

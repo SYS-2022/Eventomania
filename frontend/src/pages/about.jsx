@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import './About.css';
+import '../styles/about.css';
 
 const features = [
   {

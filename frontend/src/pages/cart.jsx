@@ -1,6 +1,6 @@
 import React from 'react';
 import { useCart } from './CartContext'; 
-import './cart.css';
+import '../styles/cart.css';
 import { Link } from 'react-router-dom';
 
 const Cart = () => {
