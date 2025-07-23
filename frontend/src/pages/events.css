@@ -251,9 +251,9 @@
     font-weight: bold;
   }
 
-  .add-event-btn {
-  margin-left: 1rem;
-  padding: 8px 16px;
+  .add-event-btns {
+  margin-left: 38rem;
+  padding: 10px 16px;
   background-color: #6f42c1;
   border: none;
   color: white;
@@ -263,6 +263,6 @@
   transition: background-color 0.2s;
 }
 
-.add-event-btn:hover {
+.add-event-btns:hover {
   background-color: #d63384;
 }

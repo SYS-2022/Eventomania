@@ -19,11 +19,24 @@
 }
 
 .shop-controls {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 20px 40px;
-    flex-wrap: wrap;
+  display: flex;
+  justify-content: space-between; /* separates left and right */
+  align-items: center;
+  flex-wrap: wrap;
+  margin: 20px 40px;
+  gap: 20px;
+}
+
+.left-controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.right-controls {
+  display: flex;
+  align-items: center;
 }
 
 .search-box {
@@ -33,6 +46,7 @@
     border-radius: 12px;
     overflow: hidden;
     box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+    gap:8px;
 }
 
 .search-box input {
@@ -183,7 +197,7 @@
 }
 
 .add-to-cart-btn {
-    background: linear-gradient(to right, #ff69b4, #d10063);
+    background:#6f42c1;
     color: white;
     border: none;
     padding: 16px 30px;
@@ -284,11 +298,10 @@
 }
 
 /* ✅ Add Event Button (Gradient like Add to Cart) */
-.add-event-btn {
-    margin-top: 30px;
+.add-shop-btn {   
     background: linear-gradient(to right, #ff69b4, #d10063);
     color: white;
-    padding: 14px 24px;
+    padding: 15px 24px;
     font-size: 1.05rem;
     border-radius: 12px;
     border: none;
@@ -296,7 +309,32 @@
     transition: transform 0.2s ease, background 0.3s ease;
 }
 
-.add-event-btn:hover {
+.add-shop-btn:hover {
     transform: scale(1.05);
     background: linear-gradient(to right, #800080, #4b0082);
+}
+
+.admin-buttons{
+    display: flex;
+    gap: 10px;
+
+}
+
+.add-shop-wrapper {
+  margin-left: 20px;
+}
+
+.shop-admin-btn {
+  background: linear-gradient(to right, #a54bd3, #ff69b4);
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+.shop-admin-btn:hover {
+  background: linear-gradient(to right, #800080, #4b0082);
+  transform: scale(1.05);
 }

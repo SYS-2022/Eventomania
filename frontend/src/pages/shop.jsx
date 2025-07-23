@@ -90,10 +90,10 @@ const ShopCard = ({ item }) => {
           )}
 
           {role === "admin" ? (
-            <>
+            <div className="admin-buttons">
               <button className="shop-admin-btn">Edit</button>
               <button className="shop-admin-btn">Delete</button>
-            </>
+            </div>
           ) : (
             <button className="view-details-btn">View Details</button>
           )}
@@ -123,7 +123,8 @@ const Shop = () => {
         <h2 className="header-title">Popular Event Accessories</h2>
       </div>
 
-      <div className="shop-controls">
+    <div className="shop-controls">
+      <div className="left-controls">
         <div className="search-box">
           <input
             type="text"
@@ -137,19 +138,22 @@ const Shop = () => {
           </button>
         </div>
 
-        <button className="cart-btn" onClick={() => navigate('/cart')}>
+        {localStorage.getItem("role") === "admin" && (
+          <div className="add-shop-wrapper">
+            <button className="add-shop-btn" onClick={() => navigate("/addshop")}>
+              Add New Shop Item
+            </button>
+          </div>
+        )}
+      </div>
+
+      <div className="right-controls">
+        <button className="cart-btn" onClick={() => navigate("/cart")}>
           <i className="fas fa-shopping-cart"></i> My Cart
           <span className="cart-badge">{totalItemsInCart}</span>
         </button>
       </div>
-
-      {localStorage.getItem("role") === "admin" && (
-        <div style={{ textAlign: 'center', marginBottom: '30px' }}>
-          <button className="add-event-btn" onClick={() => navigate("/addshop")}>
-            + Add New Shop Item
-          </button>
-        </div>
-      )}
+    </div>
 
       <div className="event-container">
         {filteredItems.map((item) => (

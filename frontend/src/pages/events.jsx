@@ -189,7 +189,7 @@ const Events = () => {
 
           {userRole === 'admin' && (
             <button
-              className="add-event-btn"
+              className="add-event-btns"
               onClick={() => navigate('/add-event')}
             >
               Add Event
