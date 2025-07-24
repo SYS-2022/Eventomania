@@ -1,7 +1,4 @@
-/* Light/Dark Theme - Automatically switches */
-
-  
-  @media (prefers-color-scheme: dark) {
+ @media (prefers-color-scheme: dark) {
     :root {
       --bg-color: #121212;
       --card-bg: #1e1e1e;

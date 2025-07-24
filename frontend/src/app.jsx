@@ -11,6 +11,7 @@ import { CartProvider } from "./pages/CartContext.jsx";
 import Cart from "./pages/cart.jsx";
 import ScrollToTop from "./components/ScrollToTop";
 import AddEvent from "./pages/AddEvent.jsx";
+import AddShop from './pages/AddShop';
 
 function App() {
   return (
@@ -27,6 +28,7 @@ function App() {
           <Route path="/login" element={<AdminLogin />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/add-event" element={<AddEvent />} />
+          <Route path="/addshop" element={<AddShop />} />
         </Routes>
         <Footer />
       </BrowserRouter>

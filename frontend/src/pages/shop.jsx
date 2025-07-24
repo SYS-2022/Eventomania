@@ -121,7 +121,7 @@ const Shop = () => {
         </div>
 
         <div className="right-controls">
-          <button className="cart-btn" onClick={() => navigate("/cart")}>
+          <button className="cart-btn" onClick={() => navigate("/cart")}> 
             <i className="fas fa-shopping-cart"></i> My Cart
             <span className="cart-badge">{totalItemsInCart}</span>
           </button>
