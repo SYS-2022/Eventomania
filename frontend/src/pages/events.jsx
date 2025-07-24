@@ -7,12 +7,11 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '../styles/events.css';
 import { supabase } from '../supabaseClient';
 
-const EventCard = React.memo(({ event, onViewDetails, userRole }) => (
+const EventCard = React.memo(({ event, onViewDetails, onEdit, onDelete, userRole }) => (
   <div className="event-card">
     <div
       className="event-image"
       style={{ backgroundImage: `url(${event.img})` }}
-
     >
       <div className="event-info-overlay">
         <span className="left">
@@ -27,15 +26,15 @@ const EventCard = React.memo(({ event, onViewDetails, userRole }) => (
       <h6 className="event-title">{event.title}</h6>
       <p className="event-desc">{event.desc}</p>
       <div className="event-buttons">
-  <button onClick={() => onViewDetails(event)}>View Details</button>
-  <span>Seats: {event.seats}</span>
-  {userRole === 'admin' && (
-    <div className="admin-controls">
-      <button className="edit-btn">Edit</button>
-      <button className="delete-btn">Delete</button>
-    </div>
-  )}
-</div>
+        <button onClick={() => onViewDetails(event)}>View Details</button>
+        <span>Seats: {event.seats}</span>
+        {userRole === 'admin' && (
+          <div className="admin-controls">
+            <button className="edit-btn" onClick={() => onEdit(event)}>Edit</button>
+            <button className="delete-btn" onClick={() => onDelete(event.id)}>Delete</button>
+          </div>
+        )}
+      </div>
     </div>
   </div>
 ));
@@ -43,10 +42,9 @@ const EventCard = React.memo(({ event, onViewDetails, userRole }) => (
 const Events = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const addedEventIds = useRef(new Set()); // to track already added event IDs
+  const addedEventIds = useRef(new Set());
 
   const [eventData, setEventData] = useState([]);
-
   const [category, setCategory] = useState('');
   const [userRole, setUserRole] = useState('');
   const [selectedDate, setSelectedDate] = useState(null);
@@ -75,21 +73,42 @@ const Events = () => {
     navigate(`/events/${event.id}`);
   };
 
-  useEffect(() => {
-  const fetchEvents = async () => {
-    const { data, error } = await supabase
+  const handleEdit = (event) => {
+    navigate(`/edit-event/${event.id}`, { state: event });
+  };
+
+  const handleDelete = async (id) => {
+    const confirmDelete = window.confirm('Are you sure you want to delete this event?');
+    if (!confirmDelete) return;
+
+    const { error } = await supabase
       .from('eventData')
-      .select('*');
+      .delete()
+      .eq('id', id);
 
     if (error) {
-      console.error('Error fetching events:', error.message);
+      console.error('Error deleting event:', error.message);
     } else {
-      setEventData(data);
+      setEventData((prev) => prev.filter((event) => event.id !== id));
+      alert('Event deleted successfully');
     }
   };
 
-  fetchEvents();
-}, []);
+  useEffect(() => {
+    const fetchEvents = async () => {
+      const { data, error } = await supabase
+        .from('eventData')
+        .select('*');
+
+      if (error) {
+        console.error('Error fetching events:', error.message);
+      } else {
+        setEventData(data);
+      }
+    };
+
+    fetchEvents();
+  }, []);
 
   const filteredEvents = eventData.filter(event => {
     const matchesCategory = category ? event.category === category : true;
@@ -161,6 +180,8 @@ const Events = () => {
             key={event.id}
             event={event}
             onViewDetails={handleViewDetails}
+            onEdit={handleEdit}
+            onDelete={handleDelete}
             userRole={userRole}
           />
         ))}
