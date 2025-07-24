@@ -1,13 +1,5 @@
 /* Light/Dark Theme - Automatically switches */
-:root {
-    --bg-color: #fff;
-    --card-bg: #fff;
-    --text-color: #333;
-    --desc-color: #555;
-  
-    --button-bg: #007bff;
-    --button-hover: #0056b3;
-  }
+
   
   @media (prefers-color-scheme: dark) {
     :root {
