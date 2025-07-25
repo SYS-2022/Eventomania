@@ -31,8 +31,8 @@ function App() {
           <Route path="/cart" element={<Cart />} />
           <Route path="/add-event" element={<AddEvent />} />
           <Route path="/edit-event/:id" element={<EditEvent />} />
-          <Route path="/add-shop" element={<AddShop />} />
-          <Route path="/edit-shop/:id" element={<EditShop />} />
+          <Route path="/addshop" element={<AddShop />} />
+          <Route path="/editshop/:id" element={<EditShop />} />
         </Routes>
         <Footer />
       </BrowserRouter>
