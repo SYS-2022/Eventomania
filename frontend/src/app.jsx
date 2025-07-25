@@ -11,12 +11,8 @@ import { CartProvider } from "./pages/CartContext.jsx";
 import Cart from "./pages/cart.jsx";
 import ScrollToTop from "./components/ScrollToTop";
 import AddEvent from "./pages/AddEvent.jsx";
-<<<<<<< Updated upstream
 import AddShop from './pages/AddShop';
-=======
 import EditEvent from './pages/EditEvent.jsx';
-
->>>>>>> Stashed changes
 
 function App() {
   return (
@@ -33,11 +29,8 @@ function App() {
           <Route path="/login" element={<AdminLogin />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/add-event" element={<AddEvent />} />
-<<<<<<< Updated upstream
           <Route path="/addshop" element={<AddShop />} />
-=======
-          <Route path="/edit-event/:id" element={<EditEvent />} /> {/* ✅ New Route */}
->>>>>>> Stashed changes
+          <Route path="/edit-event/:id" element={<EditEvent />} />
         </Routes>
         <Footer />
       </BrowserRouter>
