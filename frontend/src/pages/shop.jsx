@@ -61,7 +61,7 @@ const ShopCard = ({ item, onDelete }) => {
               Add To Cart
             </button>
           ) : (
-            <div className="quantity-controls">
+            <div className="quantity-control">
               <button className="quantity-btn" onClick={() => decreaseQuantity(item.id)}>-</button>
               <span className="quantity-number">{quantity}</span>
               <button className="quantity-btn" onClick={() => increaseQuantity(item.id)}>+</button>
