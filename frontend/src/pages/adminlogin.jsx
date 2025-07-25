@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { supabase } from '../supabaseClient';
 
 const AdminLogin = () => {
   const navigate = useNavigate();
@@ -7,32 +8,32 @@ const AdminLogin = () => {
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
 
-  const mockUsers = [
-    { email: 'admin@example.com', password: 'admin123', role: 'admin' },
-    { email: 'user@example.com', password: 'user123', role: 'user' },
-  ];
+  const handleLogin = async (e) => {
+    e.preventDefault();
+    setError('');
 
-  const handleLogin = (e) => {
-  e.preventDefault();
-  const foundUser = mockUsers.find(
-    (u) => u.email === email && u.password === password
-  );
+    const { data, error: loginError } = await supabase.auth.signInWithPassword({
+      email,
+      password,
+    });
 
-  if (foundUser) {
-    localStorage.setItem('role', foundUser.role);
-    
-    // ✅ Set isAdmin flag if role is admin
-    if (foundUser.role === 'admin') {
-      localStorage.setItem('isAdmin', 'true');
-    } else {
-      localStorage.removeItem('isAdmin'); // optional cleanup for non-admin
+    if (loginError || !data?.user) {
+      setError('Invalid email or password');
+      return;
     }
 
-    navigate('/'); // Go to home page
-  } else {
-    setError('Invalid email or password');
-  }
-};
+    const role = data.user.user_metadata?.role || 'user';
+
+    // ✅ Save role in localStorage
+    localStorage.setItem('role', role);
+    if (role === 'admin') {
+      localStorage.setItem('isAdmin', 'true');
+    } else {
+      localStorage.removeItem('isAdmin');
+    }
+
+    navigate('/');
+  };
 
   return (
     <div className="login-container">
@@ -58,4 +59,3 @@ const AdminLogin = () => {
 };
 
 export default AdminLogin;
-

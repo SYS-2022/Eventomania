@@ -50,10 +50,25 @@ const Events = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
 
-  useEffect(() => {
-    const role = localStorage.getItem('role');
-    setUserRole(role || '');
-  }, []);
+useEffect(() => {
+  const fetchUserRole = async () => {
+    const {
+      data: { user },
+      error,
+    } = await supabase.auth.getUser();
+
+    if (error) {
+      console.error('Error fetching user:', error.message);
+      return;
+    }
+
+    const role = user?.user_metadata?.role || 'user'; // fallback role
+    setUserRole(role);
+  };
+
+  fetchUserRole();
+}, []);
+
 
   useEffect(() => {
     const newEvent = location.state;

@@ -1,7 +1,7 @@
 // AddEvent.jsx
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { supabase } from '../supabaseClient'; // Ensure this file exists and is correctly configured
+import { supabase } from '../supabaseClient';
 import '../styles/addEvent.css';
 
 const AddEvent = () => {
@@ -19,28 +19,30 @@ const AddEvent = () => {
   const [error, setError] = useState(null);
   const navigate = useNavigate();
 
-  // ✅ FIXED: Added handleChange function
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prevData) => ({
-      ...prevData,
-      [name]: value
-    }));
+    setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    if (loading) return; // Prevent multiple submissions
+    if (loading) return;
     setLoading(true);
     setError(null);
 
     try {
-      console.log("Submitting:", formData);
+      // Parse seat count as integer
+      const payload = {
+        ...formData,
+        seats: parseInt(formData.seats),
+      };
+
+      console.log('Submitting event:', payload);
 
       const { data, error } = await supabase
         .from('eventData')
-        .insert([formData]);
+        .insert([payload]);
 
       if (error) throw error;
 
@@ -50,7 +52,7 @@ const AddEvent = () => {
         navigate('/events');
       }
     } catch (err) {
-      console.error('Insert error:', err.message);
+      console.error('Insert error:', err.message || err);
       setError('Failed to add event. Please try again.');
     } finally {
       setLoading(false);

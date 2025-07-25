@@ -23,7 +23,7 @@ const ShopCard = ({ item, onDelete }) => {
         console.error("Delete error:", error);
       } else {
         toast.success("Item deleted successfully.");
-        onDelete(item.id); // ✅ trigger parent to update UI
+        onDelete(item.id);
       }
     } catch (err) {
       toast.error("Unexpected error occurred.");
@@ -70,7 +70,7 @@ const ShopCard = ({ item, onDelete }) => {
 
           {role === "admin" ? (
             <div className="admin-buttons">
-             <button className="shop-admin-btn" onClick={() => navigate(`/EditShop/${item.id}`)}> Edit</button>
+              <button className="shop-admin-btn" onClick={() => navigate(`/EditShop/${item.id}`)}>Edit</button>
               <button className="shop-admin-btn" onClick={handleDelete}>Delete</button>
             </div>
           ) : (
@@ -82,14 +82,15 @@ const ShopCard = ({ item, onDelete }) => {
   );
 };
 
-
 const Shop = () => {
   const { cart } = useCart();
   const navigate = useNavigate();
-  const totalItemsInCart = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
   const [searchTerm, setSearchTerm] = useState('');
+  const [items, setItems] = useState([]);
   const [filteredItems, setFilteredItems] = useState([]);
   const [loading, setLoading] = useState(true);
+  const role = localStorage.getItem("role");
+  const totalItemsInCart = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
 
   useEffect(() => {
     const fetchItems = async () => {
@@ -99,6 +100,7 @@ const Shop = () => {
         toast.error("Error fetching items");
         console.error(error);
       } else {
+        setItems(data);
         setFilteredItems(data);
       }
       setLoading(false);
@@ -108,7 +110,7 @@ const Shop = () => {
   }, []);
 
   const handleSearch = () => {
-    const results = filteredItems.filter(item =>
+    const results = items.filter(item =>
       item.title.toLowerCase().includes(searchTerm.toLowerCase())
     );
     setFilteredItems(results);
@@ -134,8 +136,8 @@ const Shop = () => {
               <i className="fas fa-search"></i>
             </button>
           </div>
-                                                 
-          {localStorage.getItem("role") === "admin" && (
+
+          {role === "admin" && (
             <div className="add-shop-wrapper">
               <button className="add-shop-btn" onClick={() => navigate("/addshop")}>
                 Add New Shop Item
@@ -161,7 +163,7 @@ const Shop = () => {
               key={item.id}
               item={item}
               onDelete={(deletedId) =>
-                setFilteredItems((prevItems) => prevItems.filter(i => i.id !== deletedId))
+                setFilteredItems((prev) => prev.filter(i => i.id !== deletedId))
               }
             />
           ))
