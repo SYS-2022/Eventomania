@@ -6,14 +6,37 @@ import 'react-toastify/dist/ReactToastify.css';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 
-const ShopCard = ({ item }) => {
+const ShopCard = ({ item, onDelete }) => {
+  const navigate = useNavigate(); 
   const { cart, addToCart, increaseQuantity, decreaseQuantity } = useCart();
   const quantity = cart[item.id] || 0;
   const role = localStorage.getItem("role");
 
+  const handleDelete = async () => {
+    const confirmed = window.confirm(`Are you sure you want to delete "${item.title}"?`);
+    if (!confirmed) return;
+
+    try {
+      const { error } = await supabase.from("shopitems").delete().eq("id", item.id);
+      if (error) {
+        toast.error("Failed to delete item.");
+        console.error("Delete error:", error);
+      } else {
+        toast.success("Item deleted successfully.");
+        onDelete(item.id); // ✅ trigger parent to update UI
+      }
+    } catch (err) {
+      toast.error("Unexpected error occurred.");
+      console.error("Unexpected error:", err);
+    }
+  };
+
   return (
     <div className="event-card">
-      <div className="event-image" style={{ backgroundImage: `url(${item.img})` }}>
+      <div
+        className="event-image"
+        style={{ backgroundImage: `url(${item.img})` }}
+      >
         <div className="event-info-overlay">
           <div className="left">₹{item.price.toFixed(2)}</div>
         </div>
@@ -47,8 +70,8 @@ const ShopCard = ({ item }) => {
 
           {role === "admin" ? (
             <div className="admin-buttons">
-              <button className="shop-admin-btn">Edit</button>
-              <button className="shop-admin-btn">Delete</button>
+             <button className="shop-admin-btn" onClick={() => navigate(`/EditShop/${item.id}`)}> Edit</button>
+              <button className="shop-admin-btn" onClick={handleDelete}>Delete</button>
             </div>
           ) : (
             <button className="view-details-btn">View Details</button>
@@ -58,6 +81,7 @@ const ShopCard = ({ item }) => {
     </div>
   );
 };
+
 
 const Shop = () => {
   const { cart } = useCart();
@@ -110,7 +134,7 @@ const Shop = () => {
               <i className="fas fa-search"></i>
             </button>
           </div>
-
+                                                 
           {localStorage.getItem("role") === "admin" && (
             <div className="add-shop-wrapper">
               <button className="add-shop-btn" onClick={() => navigate("/addshop")}>
@@ -121,7 +145,7 @@ const Shop = () => {
         </div>
 
         <div className="right-controls">
-          <button className="cart-btn" onClick={() => navigate("/cart")}> 
+          <button className="cart-btn" onClick={() => navigate("/cart")}>
             <i className="fas fa-shopping-cart"></i> My Cart
             <span className="cart-badge">{totalItemsInCart}</span>
           </button>
@@ -133,7 +157,13 @@ const Shop = () => {
           <p className="loading-message">Loading items...</p>
         ) : filteredItems.length > 0 ? (
           filteredItems.map((item) => (
-            <ShopCard key={item.id} item={item} />
+            <ShopCard
+              key={item.id}
+              item={item}
+              onDelete={(deletedId) =>
+                setFilteredItems((prevItems) => prevItems.filter(i => i.id !== deletedId))
+              }
+            />
           ))
         ) : (
           <p className="no-items-message">No items found.</p>
