@@ -1,38 +1,59 @@
 import { Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { supabase } from "../supabaseClient";
 
 function Nav() {
+  const [loggedIn, setLoggedIn] = useState(false);
+
+  useEffect(() => {
+    const checkSession = async () => {
+      const { data: { session } } = await supabase.auth.getSession();
+      setLoggedIn(!!session);
+    };
+
+    checkSession();
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+      setLoggedIn(!!session);
+    });
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, []);
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+    localStorage.removeItem("isAdmin");
+    localStorage.removeItem("role");
+    window.location.href = "/"; // Reload after logout
+  };
+
   return (
     <>
       <style>
         {`
-          /* Gradient text for brand */
           .text-gradient {
             background: linear-gradient(135deg, #6f42c1, #d63384);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
           }
-
-          /* Gradient button */
           .btn-gradient {
             background: linear-gradient(135deg, #6f42c1, #d63384);
             color: #fff;
             border: none;
             transition: all 0.3s ease;
           }
-
           .btn-gradient:hover {
             background: linear-gradient(135deg, #5a34a0, #b12c72);
             color: #fff;
             box-shadow: 0 0 10px rgba(214, 51, 132, 0.4);
           }
-
-          /* Hover underline for nav links */
           .nav-link-hover {
             position: relative;
             display: inline-block;
             transition: color 0.3s ease;
           }
-
           .nav-link-hover::after {
             content: "";
             position: absolute;
@@ -43,11 +64,9 @@ function Nav() {
             background-color: #d63384;
             transition: width 0.3s ease;
           }
-
           .nav-link-hover:hover::after {
             width: 100%;
           }
-
           .offcanvas-header {
             border-bottom: 1px solid #444;
           }
@@ -56,7 +75,6 @@ function Nav() {
             z-index: 1030;
             background: linear-gradient(to bottom right, #1b1326, #2c1a40);
           }
-
         `}
       </style>
 
@@ -117,14 +135,21 @@ function Nav() {
                   </Link>
                 </li>
               </ul>
+
               <div className="d-lg-flex col-lg-1 justify-content-lg-center mt-3 mt-lg-0">
-                <Link to ="/login">
-                  <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
-                    Login
+                {loggedIn ? (
+                  <button onClick={handleLogout} className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
+                    Logout
                   </button>
-                </Link>
-              </div>               
-             </div>
+                ) : (
+                  <Link to="/login">
+                    <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
+                      Login
+                    </button>
+                  </Link>
+                )}
+              </div>
+            </div>
           </div>
         </div>
       </nav>
