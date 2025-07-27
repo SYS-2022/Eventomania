@@ -35,7 +35,6 @@ function Carousel() {
           <div className="carousel-caption caption-center">
             <h1>Crafting Moments, Creating Magic</h1>
             <p>Turning your dream wedding into an unforgettable reality.</p>
-            <a className="btn btn-lg btn-primary" href="#">Learn More</a>
           </div>
         </div>
         <div className="carousel-item">
@@ -48,7 +47,6 @@ function Carousel() {
           <div className="carousel-caption caption-center">
             <h1>Feel the Beat. Live the Moment.</h1>
             <p>Step into the sound. The energy is all yours.</p>
-            <a className="btn btn-lg btn-primary" href="#">Get Started</a>
           </div>
         </div>
         <div className="carousel-item">
@@ -61,7 +59,6 @@ function Carousel() {
           <div className="carousel-caption caption-center">
             <h1>Where Every Birthday Becomes an Adventure!</h1>
             <p>Making your child's special day full of joy and magic.</p>
-            <a className="btn btn-lg btn-primary" href="#">Browse Gallery</a>
           </div>
         </div>
       </div>
@@ -88,8 +85,7 @@ function HeroSection() {
               From weddings to concerts, we turn moments into memories with creative excellence.
             </p>
             <div className="d-grid gap-2 d-md-flex mt-3">
-              <button className="btn btn-light btn-lg px-4 me-md-2">Explore Services</button>
-              <button className="btn btn-outline-light btn-lg px-4">Get a Quote</button>
+              <button className="btn btn-light btn-lg px-4 me-md-2">Explore Events</button>
             </div>
           </div>
           <div className="col-md-6 mt-4 mt-md-0 text-center">
@@ -109,27 +105,21 @@ function CustomCards() {
   const cards = [
     {
       title: "Elegant Wedding Events",
-      location: "Paris",
-      duration: "3 days",
       imageUrl: "https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=800&q=80"
     },
     {
       title: "Live Music Concerts",
-      location: "New York",
-      duration: "1 night",
       imageUrl: "https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=800&q=80"
     },
     {
       title: "Kids Birthday Party",
-      location: "San Francisco",
-      duration: "1 day",
-      imageUrl: "https://images.unsplash.com/photo-1508176338-0a376a1e0b05?auto=format&fit=crop&w=800&q=80"
+      imageUrl: "https://chelseaata.com/wp-content/uploads/2021/09/birthday-party_kids-celebrating-and-throwing-confetti.jpeg"
     }
   ];
 
   return (
     <div className="container-fluid px-0 py-5" id="custom-cards">
-      <h2 className="pb-2 border-bottom text-center">Custom cards</h2>
+      <h2 className="pb-2 border-bottom text-center">Handled Events</h2>
       <div className="row row-cols-1 row-cols-lg-3 g-4 px-4">
         {cards.map((card, index) => (
           <div className="col" key={index}>
@@ -141,16 +131,7 @@ function CustomCards() {
                 <h3 className="pt-5 mt-5 mb-4 display-6 lh-1 fw-bold">{card.title}</h3>
                 <ul className="d-flex list-unstyled mt-auto">
                   <li className="me-auto">
-                    <img
-                      src="https://github.com/twbs.png"
-                      alt="Bootstrap"
-                      width="32"
-                      height="32"
-                      className="rounded-circle border border-white"
-                    />
                   </li>
-                  <li className="d-flex align-items-center me-3">📍 <small className="ms-2">{card.location}</small></li>
-                  <li className="d-flex align-items-center">📅 <small className="ms-2">{card.duration}</small></li>
                 </ul>
               </div>
             </div>
@@ -213,7 +194,7 @@ function HowWeWork() {
 Whether it’s a wedding, corporate gala, or milestone celebration, we bring creativity and precision
 to turn your vision into an extraordinary experience — where every detail matters and every moment feels magical.
       </p>
-      <button className="watch-btn">WATCH VIDEO</button>
+      
     </div>
   );
 }
@@ -233,7 +214,7 @@ function CardItem() {
     },
     {
       title: "Artist Booking",
-      description: "From DJs to performers, we book top talent to light up your event.",
+      description: "From DJs to performers, we book top talent shows and events to light up your event.",
       label: "Book"
     }
   ];

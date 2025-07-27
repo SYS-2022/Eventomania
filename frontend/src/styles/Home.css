@@ -429,7 +429,7 @@ body, .home-page {
 .contact-heading h2 {
   font-size: 3rem;
   font-weight: 700;
-  border-bottom: 4px solid #eb0e45;
+  border-bottom: 4px solid #dd78f7;
   display: inline-block;
   padding-bottom: 8px;
 }
@@ -487,7 +487,7 @@ body, .home-page {
   display: block;
   margin-top: 16px;
   font-weight: 600;
-  font-size: 1.6rem;
+  font-size: 1.2rem;
   color: #ccc;
 }
 
@@ -500,12 +500,12 @@ body, .home-page {
   border-radius: 8px;
   background: #eee;
   color: #2c1a40;
-  font-size: 1.5rem;
+  font-size: 1.3rem;
 }
 
 .send-btn {
   margin-top: 24px;
-  background: #eb0e45;
+  background: #6f42c1;
   color: #fff;
   padding: 18px 36px;       
   border: none;
@@ -513,7 +513,7 @@ body, .home-page {
   font-weight: 600;
   font-size: 1.25rem;       
   cursor: pointer;
-  box-shadow: 0 8px 24px rgba(247, 1, 63, 0.4); 
+  box-shadow: 0 8px 24px rgba(238, 154, 250, 0.4); 
   transition: all 0.3s ease;
 }
 
