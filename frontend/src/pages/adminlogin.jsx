@@ -1,60 +1,107 @@
-import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
+import '../styles/AdminLogin.css';
+import { useEffect, useState } from 'react';
+import { useNavigate } from 'react-router-dom';
+import { SiGoogle } from 'react-icons/si'; // React icon import
 
 const AdminLogin = () => {
   const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [error, setError] = useState('');
 
-  const handleLogin = async (e) => {
-    e.preventDefault();
-    setError('');
-
-    const { data, error: loginError } = await supabase.auth.signInWithPassword({
-      email,
-      password,
-    });
-
-    if (loginError || !data?.user) {
-      setError('Invalid email or password');
-      return;
-    }
-    console.log(data.user.user_metadata);
-
-    const role = data.user.user_metadata?.role || 'user';
-
-    // ✅ Save role in localStorage
-    localStorage.setItem('role', role);
-    if (role === 'admin') {
-      localStorage.setItem('isAdmin', 'true');
-    } else {
-      localStorage.removeItem('isAdmin');
-    }
-
-    navigate('/');
+  // Hardcoded demo users
+  const demoUsers = {
+    'admin@example.com': 'admin123',
+    'user@example.com': 'user123',
   };
 
+  const handleManualLogin = (e) => {
+    e.preventDefault();
+    const validPassword = demoUsers[email];
+
+    if (validPassword && password === validPassword) {
+      const role = email === 'admin@example.com' ? 'admin' : 'user';
+
+      localStorage.setItem('role', role);
+      if (role === 'admin') {
+        localStorage.setItem('isAdmin', 'true');
+      } else {
+        localStorage.removeItem('isAdmin');
+      }
+
+      navigate('/');
+    } else {
+      alert('Invalid credentials');
+    }
+  };
+
+  const handleGoogleLogin = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: 'google',
+      options: {
+        redirectTo: window.location.origin,
+      },
+    });
+
+    if (error) {
+      alert('Google login failed: ' + error.message);
+    }
+  };
+
+  useEffect(() => {
+    const { data: authListener } = supabase.auth.onAuthStateChange(
+      async (event, session) => {
+        if (event === 'SIGNED_IN' && session) {
+          const user = session.user;
+          const role = user.user_metadata?.role || 'user';
+
+          localStorage.setItem('role', role);
+          if (role === 'admin') {
+            localStorage.setItem('isAdmin', 'true');
+          } else {
+            localStorage.removeItem('isAdmin');
+          }
+
+          navigate('/');
+        }
+      }
+    );
+
+    return () => {
+      authListener.subscription.unsubscribe();
+    };
+  }, [navigate]);
+
   return (
-    <div className="login-container">
-      <h2>Login Page</h2>
-      <form onSubmit={handleLogin}>
-        <input
-          type="email"
-          placeholder="Email"
-          onChange={(e) => setEmail(e.target.value)}
-          required
-        />
-        <input
-          type="password"
-          placeholder="Password"
-          onChange={(e) => setPassword(e.target.value)}
-          required
-        />
-        <button type="submit">Login</button>
-        {error && <p style={{ color: 'red' }}>{error}</p>}
-      </form>
+    <div className="admin-login-container">
+      <div className="admin-login-box">
+        <h2>Admin Login</h2>
+
+        <form onSubmit={handleManualLogin} className="login-form">
+          <input
+            type="email"
+            placeholder="Email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+          />
+          <input
+            type="password"
+            placeholder="Password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+          />
+          <button type="submit" className="login-button">Login</button>
+        </form>
+
+        <div className="divider">OR</div>
+
+        <button onClick={handleGoogleLogin} className="google-button">
+          <SiGoogle className="google-icon" />
+          Sign in with Google
+        </button>
+      </div>
     </div>
   );
 };
