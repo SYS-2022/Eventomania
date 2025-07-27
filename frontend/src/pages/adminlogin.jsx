@@ -21,6 +21,7 @@ const AdminLogin = () => {
       setError('Invalid email or password');
       return;
     }
+    console.log(data.user.user_metadata);
 
     const role = data.user.user_metadata?.role || 'user';
 

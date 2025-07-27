@@ -1,9 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 import '../styles/addShop.css';
+import { useCart } from '../pages/CartContext'; // ✅ Using context
 
 const AddShop = () => {
+  const { role } = useCart(); // ✅ Get role from CartContext
+  const isAdmin = role === 'admin'; // ✅ Direct check
+  const navigate = useNavigate();
+
   const [cleanFormData, setFormData] = useState({
     img: '',
     title: '',
@@ -13,34 +18,12 @@ const AddShop = () => {
 
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
-  const [isAdmin, setIsAdmin] = useState(false);
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    const checkAdminRole = async () => {
-      const { data: { user }, error } = await supabase.auth.getUser();
-      if (error) {
-        console.error("Error getting user:", error);
-        setError("Failed to verify user.");
-        return;
-      }
-
-      const role = user?.user_metadata?.role;
-      if (role === 'admin') {
-        setIsAdmin(true);
-      } else {
-        setError("You are not authorized to add items.");
-      }
-    };
-
-    checkAdminRole();
-  }, []);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prevData) => ({
       ...prevData,
-      [name]: value
+      [name]: value,
     }));
   };
 
@@ -58,7 +41,7 @@ const AddShop = () => {
           img: cleanFormData.img,
           title: cleanFormData.title,
           desc: cleanFormData.desc,
-          price: parseFloat(cleanFormData.price)
+          price: parseFloat(cleanFormData.price),
         }]);
 
       if (error) throw error;

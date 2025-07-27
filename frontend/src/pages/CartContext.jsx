@@ -6,7 +6,9 @@ export const useCart = () => useContext(CartContext);
 
 export function CartProvider({ children }) {
   const [cart, setCart] = useState({});
-  const [userId, setUserId] = useState(undefined); // 🛠 undefined means "not yet determined"
+  const [userId, setUserId] = useState(undefined);
+  const [role, setRole] = useState('user');
+ // 🛠 undefined means "not yet determined"
 
   // ✅ Get current user & listen for auth changes
   useEffect(() => {
@@ -15,6 +17,7 @@ export function CartProvider({ children }) {
         if (session?.user) {
           console.log("🔑 Auth session restored:", session.user.id);
           setUserId(session.user.id);
+          setRole(session.user.user_metadata?.role || 'user'); 
         } else {
           console.warn("⚠️ No active session");
           setUserId(null);
@@ -27,6 +30,7 @@ export function CartProvider({ children }) {
       if (data?.user) {
         console.log("👤 User found on mount:", data.user.id);
         setUserId(data.user.id);
+        setRole(data.user.user_metadata?.role || 'user');
       } else {
         console.warn("⚠️ User not logged in on mount");
         setUserId(null);
@@ -81,7 +85,8 @@ export function CartProvider({ children }) {
         {
           user_id: userId,
           item_id,
-          quantity
+          quantity,
+          role: role || 'user'
         },
         {
           onConflict: ['user_id', 'item_id']
@@ -168,7 +173,8 @@ export function CartProvider({ children }) {
       addToCart,
       increaseQuantity,
       decreaseQuantity,
-      removeFromCart
+      removeFromCart,
+      role 
     }}>
       {children}
     </CartContext.Provider>
