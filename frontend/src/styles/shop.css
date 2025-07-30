@@ -181,11 +181,13 @@
 
 .event-desc {
     font-size: 16px;
-    line-height: 1.8;
+    line-height: 1.6;
     color: #eee;
     margin-bottom: 20px;
-    min-height: 100px;
-}
+    white-space: pre-wrap; /* this allows line breaks and wraps long text */
+    overflow-wrap: break-word;
+  }
+
 
 .event-buttons {
     display: flex;

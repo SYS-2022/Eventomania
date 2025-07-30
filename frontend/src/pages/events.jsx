@@ -7,42 +7,47 @@ import 'bootstrap/dist/css/bootstrap.min.css';
 import '../styles/events.css';
 import { supabase } from '../supabaseClient';
 
-const EventCard = React.memo(({ event, onViewDetails, onEdit, onDelete, userRole }) => (
-  <div className="event-card">
-    <div
-      className="event-image"
-      style={{ backgroundImage: `url(${event.img})` }}
-    >
-      <div className="event-info-overlay">
-        <span className="left">
-          <i className="fas fa-calendar-alt"></i> {event.date}
-        </span>
-        <span className="right">
-          <i className="fas fa-map-marker-alt"></i> {event.location}
-        </span>
+// EventCard component (no changes needed here as it already calls onViewDetails)
+const EventCard = React.memo(({ event, onViewDetails, onEdit, onDelete, userRole }) => {
+  console.log("Image URL:", event.img);
+  return (
+    <div className="event-card">
+      <div
+        className="event-image"
+        style={{ backgroundImage: `url(${event.img})` }}
+      >
+        <div className="event-info-overlay">
+          <span className="left">
+            <i className="fas fa-calendar-alt"></i> {event.date}
+          </span>
+          <span className="right">
+            <i className="fas fa-map-marker-alt"></i> {event.location}
+          </span>
+        </div>
+      </div>
+      <div className="event-content">
+        <h6 className="event-title">{event.title}</h6>
+        <p className="event-desc">{event.desc}</p>
+        <div className="event-buttons">
+          {/* This button will trigger navigation to the detailed event page */}
+          <button onClick={() => onViewDetails(event)}>View Details</button>
+          <span>Seats: {event.seats}</span>
+          {userRole === 'admin' && (
+            <div className="admin-controls">
+              <button className="edit-btn" onClick={() => onEdit(event)}>Edit</button>
+              <button className="delete-btn" onClick={() => onDelete(event.id)}>Delete</button>
+            </div>
+          )}
+        </div>
       </div>
     </div>
-    <div className="event-content">
-      <h6 className="event-title">{event.title}</h6>
-      <p className="event-desc">{event.desc}</p>
-      <div className="event-buttons">
-        <button onClick={() => onViewDetails(event)}>View Details</button>
-        <span>Seats: {event.seats}</span>
-        {userRole === 'admin' && (
-          <div className="admin-controls">
-            <button className="edit-btn" onClick={() => onEdit(event)}>Edit</button>
-            <button className="delete-btn" onClick={() => onDelete(event.id)}>Delete</button>
-          </div>
-        )}
-      </div>
-    </div>
-  </div>
-));
+  );
+});
 
 const Events = () => {
   const navigate = useNavigate();
   const location = useLocation();
-  const addedEventIds = useRef(new Set());
+  const addedEventIds = useRef(new Set()); // Used for handling new events added via state
 
   const [eventData, setEventData] = useState([]);
   const [category, setCategory] = useState('');
@@ -50,41 +55,49 @@ const Events = () => {
   const [selectedDate, setSelectedDate] = useState(null);
   const [isHovered, setIsHovered] = useState(false);
 
-useEffect(() => {
-  const fetchUserRole = async () => {
-    const {
-      data: { user },
-      error,
-    } = await supabase.auth.getUser();
+  useEffect(() => {
+    const fetchUserRole = async () => {
+      const {
+        data: { user },
+        error,
+      } = await supabase.auth.getUser();
 
-    if (error) {
-      console.error('Error fetching user:', error.message);
-      return;
-    }
+      if (error) {
+        console.error('Error fetching user:', error.message);
+        return;
+      }
 
-    const role = user?.user_metadata?.role || 'user'; // fallback role
-    setUserRole(role);
-  };
+      const role = user?.user_metadata?.role || 'user'; // fallback role
+      setUserRole(role);
+    };
 
-  fetchUserRole();
-}, []);
+    fetchUserRole();
+  }, []);
 
 
   useEffect(() => {
-    const newEvent = location.state;
-    if (newEvent && !addedEventIds.current.has(newEvent.tempId)) {
-      setEventData(prev => [
-        ...prev,
-        {
-          ...newEvent,
-          id: prev.length + 1
+    // This logic is for dynamically adding a new event to the list
+    // after it's been created (e.g., from an 'Add Event' form).
+    const newEvent = location.state?.newEvent; // Access the newEvent property
+    if (newEvent && !addedEventIds.current.has(newEvent.tempId || newEvent.id)) {
+      setEventData(prev => {
+        // Check if event already exists by id to prevent duplicates if id is already set
+        const existingEvent = prev.find(e => e.id === newEvent.id);
+        if (existingEvent) {
+          return prev.map(e => e.id === newEvent.id ? newEvent : e); // Update if exists
         }
-      ]);
-      addedEventIds.current.add(newEvent.tempId);
+        addedEventIds.current.add(newEvent.tempId || newEvent.id);
+        return [...prev, newEvent]; // Add new event
+      });
+      // Clear the state after processing to prevent re-adding on re-render
+      navigate(location.pathname, { replace: true, state: {} });
     }
-  }, [location.state]);
+  }, [location.state, navigate, eventData]); // Added eventData to dependency array for re-evaluation
 
+
+  // Navigation to the detailed event page
   const handleViewDetails = (event) => {
+    // We pass the event ID in the URL. The EventPage component will fetch details using this ID.
     navigate(`/events/${event.id}`);
   };
 
@@ -190,16 +203,20 @@ useEffect(() => {
       </div>
 
       <div className="event-container">
-        {filteredEvents.map((event) => (
-          <EventCard
-            key={event.id}
-            event={event}
-            onViewDetails={handleViewDetails}
-            onEdit={handleEdit}
-            onDelete={handleDelete}
-            userRole={userRole}
-          />
-        ))}
+        {filteredEvents.length > 0 ? (
+          filteredEvents.map((event) => (
+            <EventCard
+              key={event.id}
+              event={event}
+              onViewDetails={handleViewDetails}
+              onEdit={handleEdit}
+              onDelete={handleDelete}
+              userRole={userRole}
+            />
+          ))
+        ) : (
+          <p>No events found for the selected filters.</p>
+        )}
       </div>
     </div>
   );

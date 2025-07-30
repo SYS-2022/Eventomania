@@ -2,7 +2,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
-import '../styles/addEvent.css';
+import '../styles/addEvent.css'; // Make sure this CSS exists!
 
 const AddEvent = () => {
   const [formData, setFormData] = useState({
@@ -36,24 +36,35 @@ const AddEvent = () => {
       const payload = {
         ...formData,
         seats: parseInt(formData.seats),
+        // Ensure date is in a format Supabase expects (e.g., 'YYYY-MM-DD')
+        // If formData.date is already 'YYYY-MM-DD' from the input type="date", it's fine.
+        // If not, you might need a conversion here.
       };
 
-      console.log('Submitting event:', payload);
+      console.log('Submitting event to Supabase:', payload);
 
       const { data, error } = await supabase
         .from('eventData')
-        .insert([payload]);
+        .insert([payload])
+        .select(); // <--- IMPORTANT: Add .select() to get the inserted data back!
 
-      if (error) throw error;
+      if (error) {
+        throw error;
+      }
+
+      console.log('Supabase insert successful, data:', data);
 
       if (data && data.length > 0) {
-        navigate('/events', { state: data[0] });
+        // Pass the new event data nested under 'newEvent'
+        navigate('/events', { state: { newEvent: data[0] } }); // <--- FIX HERE
       } else {
+        // This case should ideally not happen if .insert().select() is successful
+        // but as a fallback, navigate without state.
         navigate('/events');
       }
     } catch (err) {
       console.error('Insert error:', err.message || err);
-      setError('Failed to add event. Please try again.');
+      setError('Failed to add event: ' + (err.message || 'Unknown error.'));
     } finally {
       setLoading(false);
     }

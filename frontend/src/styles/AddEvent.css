@@ -1,37 +1,103 @@
 /* addEvent.css */
 .add-event-container {
-    padding: 40px;
-    max-width: 600px;
-    margin: auto;
-    background-color: #f9f9f9;
-    border-radius: 12px;
+  padding: 40px;
+  max-width: 600px;
+  margin: auto;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1); /* Added a subtle shadow */
+}
+
+h2 {
+  text-align: center;
+  color: #333;
+  margin-bottom: 30px;
+  font-size: 2em;
+}
+
+.add-event-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.add-event-form input,
+.add-event-form textarea,
+.add-event-form select {
+  padding: 12px 15px; /* Slightly more padding */
+  border-radius: 8px;
+  border: 1px solid #ddd; /* Lighter border color */
+  font-size: 1em;
+  color: #333;
+  background-color: #fff;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.add-event-form input:focus,
+.add-event-form textarea:focus,
+.add-event-form select:focus {
+  border-color: #007bff;
+  box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25); /* Focus highlight */
+  outline: none; /* Remove default outline */
+}
+
+.add-event-form textarea {
+  min-height: 100px; /* Give textarea a default height */
+  resize: vertical; /* Allow vertical resizing only */
+}
+
+.add-event-form button {
+  padding: 14px 20px; /* More padding for button */
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.add-event-form button:hover {
+  background-color: #0056b3;
+  transform: translateY(-2px); /* Slight lift on hover */
+}
+
+.add-event-form button:disabled {
+  background-color: #cccccc; /* Grey out disabled button */
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Style for the error message */
+.error-message {
+  background-color: #f8d7da; /* Light red background */
+  color: #721c24; /* Dark red text */
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 15px;
+  margin-bottom: 20px;
+  text-align: center;
+  font-size: 0.95em;
+  font-weight: bold;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .add-event-container {
+    padding: 20px;
+    margin: 20px; /* Add margin on smaller screens */
   }
-  
-  .add-event-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
+
+  h2 {
+    font-size: 1.8em;
   }
-  
+
   .add-event-form input,
   .add-event-form textarea,
-  .add-event-form select {
-    padding: 10px;
-    border-radius: 8px;
-    border: 1px solid #ccc;
-  }
-  
+  .add-event-form select,
   .add-event-form button {
-    padding: 12px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    border-radius: 8px;
-    cursor: pointer;
-    font-weight: bold;
+    font-size: 0.95em;
+    padding: 10px 12px;
   }
-  
-  .add-event-form button:hover {
-    background-color: #0056b3;
-  }
-  
+}

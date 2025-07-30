@@ -1,93 +1,169 @@
-import React, { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
-import { supabase } from "../supabaseClient";
-import "../styles/EventDetails.css";
+// EventPage.jsx
+import React, { useState, useEffect } from 'react';
+import { useParams } from 'react-router-dom';
+import { supabase } from '../supabaseClient'; // Make sure this path is correct
+import '../styles/EventDetails.css'; // You'll create this CSS file
 
-// Dummy data
-const eventData = [
-  {
-    id: 1,
-    title: "Tech Innovators Summit",
-    date: "July 20, 2025",
-    time: "10:00 AM - 5:00 PM",
-    location: "Silicon Valley",
-    category: "Conference",
-    description: "Join top tech leaders and entrepreneurs at the Tech Innovators Summit...",
-    imageUrl: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=60",
-    seats: 100,
-  },
-  // ... other dummy events ...
-];
-
-function EventDetails() {
-  const { id } = useParams();
+const EventDetails = () => {
+  const { id } = useParams(); // Get the event ID from the URL parameter
   const [event, setEvent] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
   useEffect(() => {
-    const fetchEvent = async () => {
-      const localEvent = eventData.find((e) => e.id === parseInt(id));
-
-      if (localEvent) {
-        setEvent(localEvent);
-        setLoading(false);
-      } else {
-        // Fetch from Supabase
+    const fetchEventDetails = async () => {
+      setLoading(true);
+      setError(null);
+      try {
         const { data, error } = await supabase
-          .from("eventData")
-          .select("*")
-          .eq("id", id)
-          .single();
+          .from('eventData') // Assuming your table name is 'eventData'
+          .select('*')
+          .eq('id', id)
+          .single(); // Use .single() to get a single row
 
         if (error) {
-          console.error("Error fetching event:", error.message);
-          setEvent(null);
-        } else {
-          setEvent(data);
+          throw error;
         }
+        if (data) {
+          setEvent(data);
+        } else {
+          setError('Event not found.');
+        }
+      } catch (err) {
+        console.error('Error fetching event details:', err.message);
+        setError('Failed to load event details. Please try again.');
+      } finally {
         setLoading(false);
       }
     };
 
-    fetchEvent();
-  }, [id]);
+    if (id) {
+      fetchEventDetails();
+    }
+  }, [id]); // Re-fetch if the ID in the URL changes
 
-  if (loading) return <div className="loading-msg">Loading event...</div>;
-  if (!event) return <div className="loading-msg">Event not found.</div>;
+  if (loading) {
+    return <div className="event-detail-loading">Loading event details...</div>;
+  }
 
+  if (error) {
+    return <div className="event-detail-error">Error: {error}</div>;
+  }
+
+  if (!event) {
+    return <div className="event-detail-not-found">Event not found.</div>;
+  }
+
+  // --- Render the detailed event page content ---
   return (
-    <div className="page-body">
-      <div className="event-detail-wrapper">
-        <div className="event-banner">
-          <img src={event.imageUrl} alt={event.title} />
+    <div className="event-page-container">
+      {/* Background Image Section (Adjust as per your Dribbble design) */}
+      <div
+        className="background-image-section"
+        style={{ backgroundImage: `url(${event.img || 'https://via.placeholder.com/1200x300/CCCCCC/888888?text=Event+Banner'})` }}
+      >
+        {/* Potentially an overlay div here */}
+      </div>
+
+      <div className="event-content-wrapper">
+        <div className="main-content-area">
+          <div className="event-header-section">
+            <h1>{event.title}</h1>
+            <div className="event-meta">
+              <div className="meta-item">
+                <i className="fas fa-calendar-alt"></i>
+                <span>Date</span>
+                <p>{event.date}</p>
+              </div>
+              <div className="meta-item">
+                <i className="fas fa-clock"></i>
+                <span>Time</span>
+                <p>{event.time || 'Not specified'}</p> {/* Assuming 'time' might be in your event object */}
+              </div>
+              <div className="meta-item address">
+                <i className="fas fa-map-marker-alt"></i>
+                <span>Location</span>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(event.location)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {event.location}
+                </a>
+              </div>
+            </div>
+            <div className="share-friends">
+              <span>Share With Friends</span>
+              <div className="social-icons">
+                {/* Replace with actual share links, using event.title and event.location for example */}
+                <a href={`https://www.facebook.com/sharer/sharer.php?u=${window.location.href}`} target="_blank" rel="noopener noreferrer"><i className="fab fa-facebook-f"></i></a>
+                <a href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(event.title + ' at ' + event.location)}&url=${window.location.href}`} target="_blank" rel="noopener noreferrer"><i className="fab fa-twitter"></i></a>
+                <a href={`mailto:?subject=${encodeURIComponent('Check out this event: ' + event.title)}&body=${encodeURIComponent('Find more details here: ' + window.location.href)}`}><i className="fas fa-envelope"></i></a>
+                <button onClick={() => navigator.clipboard.writeText(window.location.href).then(() => alert('Link copied!'))}><i className="fas fa-link"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <div className="event-details-section">
+            <h2>Events Details</h2>
+            <p>{event.desc}</p> {/* Assuming 'desc' is your description */}
+            <p>Category: {event.category}</p>
+            <p>Available Seats: {event.seats}</p>
+          </div>
+
+          {/* If you have 'photos' or 'videos' fields in your Supabase table */}
+          {/* You'll need to adapt this section based on how you store them */}
+          {event.photos && event.photos.length > 0 && (
+            <div className="event-photos-videos-section">
+              <h2>Event Photos And Videos</h2>
+              <div className="media-gallery">
+                {event.photos.map((photoUrl, index) => (
+                  <div key={index} className="media-item">
+                    <img src={photoUrl} alt={`Event Photo ${index + 1}`} />
+                  </div>
+                ))}
+                {/* Add video rendering if you have video URLs in your data */}
+              </div>
+            </div>
+          )}
         </div>
 
-        <div className="event-title-header">
-          <div className="title-meta">
-            <h1 className="eventd-title">{event.title}</h1>
-            <span className="badge">{event.category}</span>
+        <div className="sidebar-area">
+          <div className="subscribe-section">
+            <h3>Subscribe Now</h3>
+            <p>Click to Add to your Calendar</p>
+            {/* Implement Add to Calendar logic here (e.g., using 'add-to-calendar-button' library) */}
+            <button className="add-to-calendar-btn">Add to Calendar</button>
+            <div className="or-divider">OR</div>
+            <p>Scan QR with your phone and you will subscribe automatically</p>
+            {/* You'll need a way to generate or store QR codes.
+                For demonstration, let's use a placeholder or a static one. */}
+            <img src={'https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=' + encodeURIComponent(window.location.href)} alt="QR Code" className="qr-code" />
           </div>
-        </div>
 
-        <div className="event-columns">
-          <div className="event-overview-box">
-            <h2>Overview</h2>
-            <h4>{event.description}</h4>
-          </div>
-
-          <div className="event-meta-box">
-            <p><strong>📍 WHERE:</strong> {event.location}</p>
-            <p><strong>📅 WHEN:</strong> {event.date}</p>
-            {event.time && <p><strong>🕒 TIME:</strong> {event.time}</p>}
-          </div>
-        </div>
-
-        <div className="event-actions">
-          <button className="btn-primary">Get Tickets</button>
+          {/* Assuming you have organizer details in your event object or linked */}
+          {event.organizer && (
+            <div className="organizer-info-section">
+              <h3>Event Organizer</h3>
+              <div className="organizer-card">
+                <img
+                  src={event.organizer.profilePic || 'https://via.placeholder.com/50'}
+                  alt="Organizer Profile"
+                  className="organizer-profile-pic"
+                />
+                <h4>{event.organizer.name}</h4>
+              </div>
+              <div className="organizer-contact">
+                {event.organizer.phone && <><p>Phone Number</p><a href={`tel:${event.organizer.phone}`}>{event.organizer.phone}</a></>}
+                {event.organizer.email && <><p>Email</p><a href={`mailto:${event.organizer.email}`}>{event.organizer.email}</a></>}
+                {event.organizer.website && <><p>Website</p><a href={event.organizer.website} target="_blank" rel="noopener noreferrer">{event.organizer.website}</a></>}
+              </div>
+            </div>
+          )}
         </div>
       </div>
     </div>
   );
-}
+};
 
 export default EventDetails;
