@@ -87,4 +87,29 @@
     background-color: #61089d;
     transform: scale(1.02);
   }
-  
+  .signup-text {
+    color: white;
+    margin-top: 10px;
+    font-size: 18px;
+    text-align: center;
+  }
+  .signup-text a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  .signup-text a:hover {
+    text-decoration: underline;
+  }
+  .Signup-text {
+    color: white;
+    margin-top: 10px;   
+    font-size: 18px;
+    text-align: center;
+  }
+  .Signup-text a {
+    color: #007bff;
+    text-decoration: none;
+  }
+  .Signup-text a:hover {
+    text-decoration: underline;
+}

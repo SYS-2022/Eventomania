@@ -98,9 +98,13 @@ const AdminLogin = () => {
         <div className="divider">OR</div>
 
         <button onClick={handleGoogleLogin} className="google-button">
-          <SiGoogle className="google-icon" />
+
+        <SiGoogle className="google-icon" />
           Sign in with Google
         </button>
+        <p className="signup-text">
+  Don't have an account? <a href="/signup">Sign up here</a>
+</p>
       </div>
     </div>
   );

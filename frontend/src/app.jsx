@@ -14,6 +14,7 @@ import AddEvent from "./pages/AddEvent.jsx";
 import AddShop from './pages/AddShop.jsx';
 import EditEvent from './pages/EditEvent.jsx';
 import EditShop from './pages/EditShop.jsx';
+import SignUp from './pages/signup.jsx'; 
 
 function App() {
   return (
@@ -33,6 +34,7 @@ function App() {
           <Route path="/edit-event/:id" element={<EditEvent />} />
           <Route path="/addshop" element={<AddShop />} />
           <Route path="/editshop/:id" element={<EditShop />} />
+          <Route path="/signup" element={<SignUp />} />
         </Routes>
         <Footer />
       </BrowserRouter>
