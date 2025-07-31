@@ -4,23 +4,33 @@ import { supabase } from "../supabaseClient";
 
 function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
+  const [userName, setUserName] = useState("");
 
-  useEffect(() => {
-    const checkSession = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      setLoggedIn(!!session);
-    };
+useEffect(() => {
+  const checkSession = async () => {
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user) {
+      setLoggedIn(true);
+      setUserName(session.user.user_metadata?.name || session.user.email); // use name or fallback to email
+    }
+  };
 
-    checkSession();
+  checkSession();
 
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-      setLoggedIn(!!session);
-    });
+  const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    if (session?.user) {
+      setLoggedIn(true);
+      setUserName(session.user.user_metadata?.name || session.user.email);
+    } else {
+      setLoggedIn(false);
+      setUserName("");
+    }
+  });
 
-    return () => {
-      listener.subscription.unsubscribe();
-    };
-  }, []);
+  return () => {
+    listener.subscription.unsubscribe();
+  };
+}, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
@@ -28,6 +38,8 @@ function Nav() {
     localStorage.removeItem("role");
     window.location.href = "/"; // Reload after logout
   };
+
+
 
   return (
     <>
@@ -113,7 +125,7 @@ function Nav() {
             </div>
 
             <div className="offcanvas-body">
-              <ul className="navbar-nav justify-content-end flex-grow-1 pe-3 gap-lg-3">
+              <ul className="navbar-nav justify-content-center flex-grow-1 pe-3 gap-lg-3">
                 <li className="nav-item">
                   <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/">
                     Home
@@ -136,11 +148,14 @@ function Nav() {
                 </li>
               </ul>
 
-              <div className="d-lg-flex col-lg-1 justify-content-lg-center mt-3 mt-lg-0">
+              <div className="d-flex align-items-center gap-3 ms-lg-auto mt-3 mt-lg-0">
                 {loggedIn ? (
-                  <button onClick={handleLogout} className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
-                    Logout
-                  </button>
+                  <>
+                    <span className="text-white fs-6 fw-semibold mb-0">Hello, {userName}</span>
+                    <button onClick={handleLogout} className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
+                      Logout
+                    </button>
+                  </>
                 ) : (
                   <Link to="/login">
                     <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
@@ -149,6 +164,7 @@ function Nav() {
                   </Link>
                 )}
               </div>
+
             </div>
           </div>
         </div>

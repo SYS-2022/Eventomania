@@ -1,37 +1,34 @@
-/* src/styles/eventPage.css */
-
-/* General Body and Container Styling */
-body {
-  font-family: Arial, sans-serif;
-  margin: 0;
-  background-color: #f0f2f5; /* Light background */
+body, #root, .app {
+  background-color: #3f2957!important;
 }
 
 .event-page-container {
-  max-width: 1200px;
+  max-width: 97%;
   margin: 0 auto;
-  background-color: #fff;
+
   box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
   border-radius: 8px;
   overflow: hidden; /* For rounded corners */
 }
 
 /* Background Image Section (Top Banner) */
-.background-image-section {
-  height: 300px; /* Adjust as needed */
+.background-image-section.overlay {
+  height: 100px;
   background-size: cover;
   background-position: center center;
   position: relative;
-  /* Add an overlay if desired, similar to the image */
-  /* &::after {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: rgba(0, 0, 0, 0.3);
-  } */
+  margin-top: 15px;
+}
+
+.background-image-section.overlay::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.3); /* Adjust darkness here */
+  z-index: 1;
 }
 
 .event-content-wrapper {
@@ -53,10 +50,9 @@ body {
 
 /* Event Header Section */
 .event-header-section {
-  background-color: #fff;
+  background-color: #2c1a40;
   padding: 20px;
   border-radius: 8px;
-  margin-top: -80px; /* Overlap with the banner */
   position: relative;
   z-index: 1;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
@@ -64,8 +60,9 @@ body {
 
 .event-header-section h1 {
   font-size: 2.5em;
-  color: #333;
+  color: #f0e6ff;
   margin-bottom: 20px;
+  font-weight: bold;
 }
 
 .event-meta {
@@ -77,31 +74,37 @@ body {
 
 .meta-item {
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  color: #666;
+  align-items: center; /* Vertically align icon and text */
+  gap: 10px; /* Space between icon and text */
+  color: #f0e6ff;
+  background: #c8aee6;
+  padding: 10px 15px;
+  border-radius: 8px;
+  min-width: 220px;
 }
 
 .meta-item i {
-  font-size: 1.2em;
-  margin-bottom: 5px;
-  color: #ff6f61; /* Example accent color */
+  font-size: 1.3em;
+  color: #2c1a40;
 }
 
 .meta-item span {
   font-weight: bold;
-  font-size: 0.9em;
+  font-size: 1em;
+  margin-right: 4px;
+  color: #333;
 }
 
-.meta-item p, .meta-item a {
+.meta-item p,
+.meta-item a {
   margin: 0;
-  font-size: 1.1em;
+  font-size: 1em;
   color: #333;
   text-decoration: none;
 }
 
 .meta-item.address a {
-  color: #ff6f61;
+  color: #2c1a40;
 }
 
 .share-friends {
@@ -115,12 +118,12 @@ body {
 
 .share-friends span {
   font-weight: bold;
-  color: #666;
+  color: #c1c1c1;
 }
 
 .social-icons a, .social-icons button {
   font-size: 1.5em;
-  color: #555;
+  color: #c1c1c1;
   margin-right: 15px;
   transition: color 0.3s ease;
   background: none;
@@ -130,12 +133,12 @@ body {
 }
 
 .social-icons a:hover, .social-icons button:hover {
-  color: #ff6f61;
+  color:#eb42d7 ;
 }
 
 /* Event Details Section */
 .event-details-section {
-  background-color: #fff;
+  background-color: #2c1a40;
   padding: 20px;
   border-radius: 8px;
   margin-top: 20px;
@@ -143,20 +146,21 @@ body {
 }
 
 .event-details-section h2 {
-  font-size: 1.8em;
-  color: #333;
+  font-size: 2em;
+  color: #ffffff;
   margin-bottom: 15px;
+  font-weight:bold;
 }
 
 .event-details-section p {
-  line-height: 1.6;
-  color: #555;
+  line-height: 1.8;
+  color: #c5c5c5;
 }
 
 /* Event Photos and Videos Section */
 .event-photos-videos-section {
-  background-color: #fff;
-  padding: 20px;
+  background-color: #2c1a40;
+  padding: 16px;
   border-radius: 8px;
   margin-top: 20px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
@@ -164,8 +168,9 @@ body {
 
 .event-photos-videos-section h2 {
   font-size: 1.8em;
-  color: #333;
+  color: #c8aee6;
   margin-bottom: 15px;
+  font-weight: bolder;
 }
 
 .media-gallery {
@@ -230,7 +235,7 @@ body {
 /* Sidebar Sections */
 .subscribe-section,
 .organizer-info-section {
-  background-color: #fff;
+  background-color: #2c1a40;
   padding: 20px;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
@@ -239,19 +244,20 @@ body {
 
 .subscribe-section h3,
 .organizer-info-section h3 {
-  font-size: 1.5em;
-  color: #333;
+  font-size: 2em;
+  color: #c8aee6;
   margin-bottom: 15px;
+  font-weight: bold;
 }
 
 .subscribe-section p {
-  color: #555;
+  color: #c1c1c1;
   margin-bottom: 10px;
 }
 
 .add-to-calendar-btn {
-  background-color: #ff6f61; /* Accent color */
-  color: white;
+  background-color: #c8aee6; /* Accent color */
+  color: #2c1a40;
   border: none;
   padding: 12px 20px;
   border-radius: 5px;
@@ -262,12 +268,12 @@ body {
 }
 
 .add-to-calendar-btn:hover {
-  background-color: #e65c50;
+  background-color: #edd9d7;
 }
 
 .or-divider {
   margin: 15px 0;
-  color: #888;
+  color: #ababab;
   position: relative;
 }
 
@@ -302,7 +308,7 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-bottom: 15px;
+  margin-bottom: 32px;
 }
 
 .organizer-profile-pic {
@@ -317,19 +323,19 @@ body {
 .organizer-card h4 {
   margin: 0;
   font-size: 1.3em;
-  color: #333;
+  color: #c4c2c2;
 }
 
 .organizer-contact p {
   margin-top: 10px;
   margin-bottom: 5px;
   font-weight: bold;
-  color: #666;
+  color: #a4a4a4;
   font-size: 0.9em;
 }
 
 .organizer-contact a {
-  color: #ff6f61;
+  color: #c8aee6;
   text-decoration: none;
   font-size: 1.1em;
   display: block;
@@ -345,7 +351,7 @@ body {
   text-align: center;
   padding: 50px;
   font-size: 1.2em;
-  color: #666;
+  color: #fffcfc;
 }
 
 .event-detail-error {
@@ -364,4 +370,31 @@ body {
   .event-header-section {
     margin-top: 0; /* Remove overlap on smaller screens */
   }
+}
+.event-meta-boxes {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+
+.info-box {
+  background-color: #c8aee6;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+}
+
+.info-box .label {
+  font-weight: 700;
+  color: #0a0029;
+  margin-bottom: 0.25rem;
+}
+
+.info-box .value {
+  font-size: 1rem;
+  color: #1e1e1e;
 }

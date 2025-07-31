@@ -48,29 +48,33 @@ const EditEvent = () => {
     }));
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    if (loading) return;
+const handleSubmit = async (e) => {
+  e.preventDefault();
+  if (loading) return;
 
-    setLoading(true);
-    setError(null);
+  setLoading(true);
+  setError(null);
 
-    try {
-      const { error } = await supabase
-        .from('eventData')
-        .update(formData)
-        .eq('id', id);
+  try {
+    const { data: { user }, error: userError } = await supabase.auth.getUser();
+    if (userError || !user) throw new Error('User not authenticated');
 
-      if (error) throw error;
+    const { error } = await supabase
+      .from('eventData')
+      .update(formData)
+      .eq('id', id)
+      .eq('user_id', user.id); // ⬅️ Ensure user matches the owner
 
-      navigate('/events');
-    } catch (err) {
-      console.error('Update error:', err.message);
-      setError('Failed to update event.');
-    } finally {
-      setLoading(false);
-    }
-  };
+    if (error) throw error;
+
+    navigate('/events');
+  } catch (err) {
+    console.error('Update error:', err.message);
+    setError('Failed to update event: ' + err.message);
+  } finally {
+    setLoading(false);
+  }
+};
 
   return (
     <div className="add-event-container">
