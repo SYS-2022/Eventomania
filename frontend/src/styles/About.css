@@ -2,7 +2,7 @@
 :root {
   --primary-color: #2ea44f;
   --text-color: #333;
-  --bg-color: #c7b3ee; /* Updated background color */
+  --bg-color: #e2c6f7; /* Updated background color */
   --bg-light: #f4f4f4;
   --box-fill: #b59ae2; /* Slightly darker fill for boxes */
   --shadow: 0 4px 12px rgba(0,0,0,0.1);
@@ -55,6 +55,7 @@ body.dark-mode {
   max-width: 1200px;
   margin: auto;
 
+
 }
 
 .featurette {
@@ -62,7 +63,7 @@ body.dark-mode {
   align-items: center;
   margin-bottom: 60px;
   gap: 40px;
-  opacity: 0;
+
   transform: translateY(30px);
   animation: fadeUp 1s forwards;
   /*border: #ffffff 1px solid;
@@ -72,6 +73,7 @@ body.dark-mode {
 
 .featurette:nth-child(even) {
   animation-delay: 0.3s;
+  opacity: 100%;
 }
 
 .featurette.reverse {

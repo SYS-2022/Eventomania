@@ -1,11 +1,13 @@
 import React from "react";
 import "../styles/Home.css";
+import { useNavigate } from "react-router-dom";
 
 function Home() {
+  const navigate = useNavigate();
   return (
     <>
       <Carousel />
-      <HeroSection />
+      <HeroSection navigate={navigate} />
       <CustomCards />
       <PortfolioSection />
       <GallerySection />
@@ -74,7 +76,7 @@ function Carousel() {
   );
 }
 
-function HeroSection() {
+function HeroSection({ navigate }) {
   return (
     <div className="hero-section">
       <div className="container px-5">
@@ -85,7 +87,12 @@ function HeroSection() {
               From weddings to concerts, we turn moments into memories with creative excellence.
             </p>
             <div className="d-grid gap-2 d-md-flex mt-3">
-              <button className="btn btn-light btn-lg px-4 me-md-2">Explore Events</button>
+              <button 
+  className="btn btn-light btn-lg px-4 me-md-2"
+  onClick={() => navigate("/events")}
+>
+  Explore Events
+</button>
             </div>
           </div>
           <div className="col-md-6 mt-4 mt-md-0 text-center">

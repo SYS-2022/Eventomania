@@ -3,22 +3,22 @@ import '../styles/about.css';
 
 const features = [
   {
-    heading: 'First featurette heading.',
-    subheading: 'It’ll blow your mind.',
-    description: 'Some great placeholder content for the first featurette here. Imagine some exciting prose here.',
-    img: 'https://images.unsplash.com/photo-1504384308090-c894fdcc538d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60'
+    heading: 'Your Vision, Our Mission.',
+    subheading: 'Crafting unforgettable events with precision.',
+    description: 'We specialize in transforming ideas into immersive event experiences. From concept to execution, we handle every detail to make your event a seamless success.',
+    img: 'https://media.istockphoto.com/id/479977238/photo/table-setting-for-an-event-party-or-wedding-reception.jpg?s=612x612&w=0&k=20&c=yIKLzW7wMydqmuItTTtUGS5cYTmrRGy0rXk81AltdTA='
   },
   {
-    heading: 'Oh yeah, it’s that good.',
-    subheading: 'See for yourself.',
-    description: 'Another featurette? Of course. More placeholder content here to give you an idea of how this layout would work.',
-    img: 'https://images.unsplash.com/photo-1521334884684-d80222895322?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60'
+    heading: 'Tailored Experiences for Every Occasion.',
+    subheading: 'Your event deserves the spotlight.',
+    description: 'Whether it’s a corporate gathering, a wedding, or a live performance, we create experiences that reflect your brand and your story — beautifully and meaningfully.',
+    img: 'https://images.pexels.com/photos/2608517/pexels-photo-2608517.jpeg?cs=srgb&dl=pexels-bertellifotografia-2608517.jpg&fm=jpg'
   },
   {
-    heading: 'Third amazing feature.',
-    subheading: 'Unbelievable.',
-    description: 'This is some more placeholder content for the third featurette. Making things look good.',
-    img: 'https://images.unsplash.com/photo-1509228468518-180dd4864904?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=60'
+    heading: 'Innovation Meets Elegance.',
+    subheading: 'Reimagining events, one detail at a time.',
+    description: 'We blend creativity with strategy to deliver event solutions that are not only stunning but also efficient. From décor to digital integrations, we’ve got it all covered.',
+    img: 'https://img.freepik.com/free-photo/couples-celebrating-birthday_23-2149891235.jpg'
   }
 ];
 
