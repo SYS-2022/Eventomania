@@ -4,42 +4,45 @@ import { supabase } from "../supabaseClient";
 
 function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
-  const [userName, setUserName] = useState("");
+  const [user, setUser] = useState(null); // ✅ Added user state
 
-useEffect(() => {
-  const checkSession = async () => {
-    const { data: { session } } = await supabase.auth.getSession();
-    if (session?.user) {
-      setLoggedIn(true);
-      setUserName(session.user.user_metadata?.name || session.user.email); // use name or fallback to email
-    }
-  };
+  useEffect(() => {
+    const checkSession = async () => {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
 
-  checkSession();
+      if (session?.user) {
+        setLoggedIn(true);
+        setUser(session.user); // ✅ Store the user object
+      }
+    };
 
-  const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
-    if (session?.user) {
-      setLoggedIn(true);
-      setUserName(session.user.user_metadata?.name || session.user.email);
-    } else {
-      setLoggedIn(false);
-      setUserName("");
-    }
-  });
+    checkSession();
 
-  return () => {
-    listener.subscription.unsubscribe();
-  };
-}, []);
+    const { data: listener } = supabase.auth.onAuthStateChange(
+      async (_event, session) => {
+        if (session?.user) {
+          setLoggedIn(true);
+          setUser(session.user); // ✅ Store the user object
+        } else {
+          setLoggedIn(false);
+          setUser(null); // ✅ Clear user on logout
+        }
+      }
+    );
+
+    return () => {
+      listener.subscription.unsubscribe();
+    };
+  }, []);
 
   const handleLogout = async () => {
     await supabase.auth.signOut();
     localStorage.removeItem("isAdmin");
     localStorage.removeItem("role");
-    window.location.href = "/"; // Reload after logout
+    window.location.href = "/";
   };
-
-
 
   return (
     <>
@@ -151,7 +154,10 @@ useEffect(() => {
               <div className="d-flex align-items-center gap-3 ms-lg-auto mt-3 mt-lg-0">
                 {loggedIn ? (
                   <>
-                    <span className="text-white fs-6 fw-semibold mb-0">Hello, {userName}</span>
+                    {/* ✅ This line is unchanged */}
+                    <span className="text-white fs-6 fw-semibold mb-0">
+                      Hello, {user?.user_metadata?.name || user?.email}
+                    </span>
                     <button onClick={handleLogout} className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
                       Logout
                     </button>
@@ -164,7 +170,6 @@ useEffect(() => {
                   </Link>
                 )}
               </div>
-
             </div>
           </div>
         </div>

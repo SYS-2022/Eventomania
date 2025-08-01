@@ -6,6 +6,7 @@ import { supabase } from '../supabaseClient';
 
 const SignUp = () => {
   const navigate = useNavigate();
+  const [name, setName] = useState('');// ADD THIS:
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
@@ -29,50 +30,56 @@ const SignUp = () => {
   }, [password]);
 
   const handleManualSignup = async (e) => {
-    e.preventDefault();
+  e.preventDefault();
 
-    if (password !== confirmPassword) {
-      alert('❌ Passwords do not match.');
-      return;
-    }
+  if (password !== confirmPassword) {
+    alert('❌ Passwords do not match.');
+    return;
+  }
 
-    if (passwordStrength === 'Weak') {
-      alert('⚠️ Password is too weak. Please choose a stronger one.');
-      return;
-    }
+  if (passwordStrength === 'Weak') {
+    alert('⚠️ Password is too weak. Please choose a stronger one.');
+    return;
+  }
 
-    const { data, error } = await supabase.auth.signUp({
-      email,
-      password,
-      options: {
-        emailRedirectTo: `${window.location.origin}/`,
+  const { data, error } = await supabase.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: `${window.location.origin}/`,
+      data: {
+        name: name, // ✅ Add this for user_metadata
       },
-    });
+    },
+  });
 
-    if (error) {
-      alert('❌ Signup failed: ' + error.message);
-      return;
+  if (error) {
+    alert('❌ Signup failed: ' + error.message);
+    return;
+  }
+
+  if (data.user) {
+    const { error: insertError } = await supabase
+      .from('users')
+      .insert({
+        id: data.user.id,
+        email: data.user.email,
+        name: name,
+        role: 'user',
+      });
+
+    if (insertError) {
+      console.error("⚠️ Error saving profile:", insertError.message);
     }
+  }
 
-    if (data.user) {
-      const { error: insertError } = await supabase
-        .from('users')
-        .insert({
-          id: data.user.id,
-          email: data.user.email,
-          role: 'user',
-        });
+  alert('✅ Confirmation email sent! Please verify your email to login.');
+  setEmail('');
+  setPassword('');
+  setConfirmPassword('');
+  setName('');
+};
 
-      if (insertError) {
-        console.error("⚠️ Error saving profile:", insertError.message);
-      }
-    }
-
-    alert('✅ Confirmation email sent! Please verify your email to login.');
-    setEmail('');
-    setPassword('');
-    setConfirmPassword('');
-  };
 
   const handleGoogleSignup = async () => {
     const { error } = await supabase.auth.signInWithOAuth({
@@ -111,8 +118,15 @@ const SignUp = () => {
     <div className="admin-login-container">
       <div className="admin-login-box">
         <h2>Sign Up</h2>
-
         <form onSubmit={handleManualSignup} className="login-form">
+           {/* Name Field */}
+        <input
+          type="text"
+          placeholder="Full Name"
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          required
+        />
           <input
             type="email"
             placeholder="Email"

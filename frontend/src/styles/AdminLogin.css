@@ -21,6 +21,10 @@
       font-size: 26px;
     }
 
+    .admin-login-box form {
+      margin-top: 10px;
+    }
+
     /* Form Fields */
     .login-form {
       display: flex;
