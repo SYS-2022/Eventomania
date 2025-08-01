@@ -1,8 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import '../styles/shop.css';
 import { useCart } from "../pages/CartContext";
-import { ToastContainer, toast, Slide } from 'react-toastify';
-import 'react-toastify/dist/ReactToastify.css';
+
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
 
@@ -44,6 +43,7 @@ const ShopCard = ({ item, onDelete }) => {
       <div className="event-content">
         <h3 className="event-title">{item.title}</h3>
         <p className="event-desc">{item.desc}</p>
+
         <div className="event-buttons">
           {quantity === 0 ? (
             <button
@@ -172,7 +172,7 @@ const Shop = () => {
         )}
       </div>
 
-      <ToastContainer />
+      
     </div>
   );
 };

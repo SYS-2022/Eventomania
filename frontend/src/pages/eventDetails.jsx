@@ -1,8 +1,9 @@
-// EventPage.jsx
+
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
 import { supabase } from '../supabaseClient'; // Make sure this path is correct
 import '../styles/EventDetails.css'; // You'll create this CSS file
+import { toast } from 'react-toastify';
 
 const EventDetails = () => {
   const { id } = useParams(); // Get the event ID from the URL parameter
@@ -41,7 +42,51 @@ const EventDetails = () => {
       fetchEventDetails();
     }
   }, [id]); // Re-fetch if the ID in the URL changes
-
+  const handleAddToFavorites = async () => {
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+  
+    if (userError || !user) {
+      toast.warning("Please log in to add to favorites.");
+      return;
+    }
+  
+    try {
+      const { data: existingFav, error: fetchError } = await supabase
+        .from('favorites')
+        .select('*')
+        .eq('user_id', user.id)
+        .eq('event_id', event.id)
+        .maybeSingle(); // replaces .single() to allow null without error
+  
+      if (fetchError) {
+        console.error("Error checking favorites:", fetchError);
+        toast.error("Something went wrong while checking favorites.");
+        return;
+      }
+  
+      if (existingFav) {
+        toast.info("This event is already in your favorites ❤️");
+        return;
+      }
+  
+      const { error: insertError } = await supabase
+        .from('favorites')
+        .insert([{ user_id: user.id, event_id: event.id }]);
+  
+      if (insertError) {
+        console.error("Error adding to favorites:", insertError);
+        toast.error("Failed to add to favorites.");
+      } else {
+        toast.success("Added to favorites ❤️");
+      }
+    } catch (err) {
+      console.error("Unexpected error:", err);
+      toast.error("Something went wrong.");
+    }
+  };
   if (loading) {
     return <div className="event-detail-loading">Loading event details...</div>;
   }
@@ -55,6 +100,7 @@ const EventDetails = () => {
   }
 console.log("Image URL:", event.img);
   // --- Render the detailed event page content ---
+  
 return (
   <div>
     <div className="event-page-container">
@@ -148,15 +194,7 @@ return (
           <h3>Subscribe Now</h3>
           <p>Click to Add to your List</p>
           {/* Implement Add to Calendar logic here (e.g., using 'add-to-calendar-button' library) */}
-          <button
-            className="add-to-calendar-btn"
-            onClick={() => {
-              alert("This event has been added to your calendar list!");
-              // Optionally: trigger actual calendar logic here
-            }}
-          >
-            Add to your Favourites
-          </button>
+          <button className="add-to-calendar-btn"onClick={handleAddToFavorites}>❤️ Add to Favorites</button>
           <div className="or-divider">OR</div>
           <p>Scan QR with your phone and you will subscribe automatically</p>
           {/* You'll need a way to generate or store QR codes.

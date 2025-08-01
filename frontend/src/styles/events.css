@@ -196,7 +196,7 @@
   .filter-wrapper {
     padding: 20px 240px;
     display: flex;
-    justify-content: start;
+    justify-content:space-between;
   }
   
   .filter-group {
@@ -253,4 +253,20 @@
 
 .add-event-btns:hover {
   background-color: #d63384;
+}
+.applyy-btn {
+  background-color: #fdfdfd;
+  color: #d63384;
+  border: 1.5px solid #d63384;
+  padding: 10px 24px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: all 0.3s ease-in-out;
+  box-shadow: 0 0 8px 2px rgba(214, 51, 132, 0.2);
+}
+
+.applyy-btn:hover {
+  background-color: #fff;
+  box-shadow: 0 0 20px 4px rgba(214, 51, 132, 0.6);
+  transform: scale(1.05);
 }

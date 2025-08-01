@@ -145,6 +145,40 @@ const Events = () => {
       : true;
     return matchesCategory && matchesDate;
   });
+  const handleShowFavorites = async () => {
+    const {
+      data: { user },
+      error: userError,
+    } = await supabase.auth.getUser();
+  
+    if (userError || !user) {
+      alert("Please log in to view favorites.");
+      return;
+    }
+  
+    const { data: favorites, error } = await supabase
+      .from('favorites')
+      .select('event_id')
+      .eq('user_id', user.id); // Filter for current user
+  
+    if (error) {
+      console.error("Error fetching favorites:", error);
+      return;
+    }
+  
+    const eventIds = favorites.map(fav => fav.event_id);
+  
+    const { data: events, error: eventError } = await supabase
+      .from('eventData')
+      .select('*')
+      .in('id', eventIds);
+  
+    if (eventError) {
+      console.error("Error fetching favorite events:", eventError);
+    } else {
+      setEventData(events);
+    }
+  };
 
   return (
     <div className="events-container">
@@ -156,6 +190,8 @@ const Events = () => {
       <div className="filter-wrapper">
         <div className="filter-group">
           <span className="filter-label">Filter:</span>
+          <div className="favorite-button-wrapper">
+          </div>
 
           <div className="filter-item">
             <select
@@ -191,6 +227,7 @@ const Events = () => {
             Apply Filters
           </button>
 
+
           {userRole === 'admin' && (
             <button
               className="add-event-btns"
@@ -198,9 +235,14 @@ const Events = () => {
             >
               Add Event
             </button>
+           
           )}
+           
         </div>
+        <button className="applyy-btn" onClick={handleShowFavorites}>❤️ Favorite</button>
       </div>
+      
+      
 
       <div className="event-container">
         {filteredEvents.length > 0 ? (

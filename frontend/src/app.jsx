@@ -15,13 +15,14 @@ import AddShop from './pages/AddShop.jsx';
 import EditEvent from './pages/EditEvent.jsx';
 import EditShop from './pages/EditShop.jsx';
 import SignUp from './pages/signup.jsx'; 
-
+import { ToastContainer } from 'react-toastify';
 function App() {
   return (
     <CartProvider>
       <BrowserRouter>
         <ScrollToTop />
         <Nav />
+        <ToastContainer position="top-right" autoClose={3000} />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
