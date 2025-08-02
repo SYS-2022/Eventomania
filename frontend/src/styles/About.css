@@ -391,6 +391,14 @@ body.dark-mode {
   .arrow {
     display: none;
   }
+  .featurette .image img {
+    width: 90%;
+    max-height: 300px;
+    object-fit: cover;
+  }
+  .about-event p {
+    font-size:0.95rem;
+  }
 }
 
 /* Dark Mode (prefers-color-scheme) */

@@ -212,17 +212,17 @@ function CardItem() {
     {
       title: "Event Planning",
       description: "Expert coordination from start to finish for weddings, parties, and more.",
-      label: "Plan"
+      labels: "Plan"
     },
     {
       title: "Venue Design",
       description: "Transform spaces with beautiful decor and lighting tailored to your theme.",
-      label: "Design"
+      labels: "Design"
     },
     {
       title: "Artist Booking",
       description: "From DJs to performers, we book top talent shows and events to light up your event.",
-      label: "Book"
+      labels: "Book"
     }
   ];
 
@@ -231,7 +231,7 @@ function CardItem() {
       <div className="carditem-container">
         {cards.map((card, index) => (
           <div className="carditem-box" key={index}>
-            <div className="carditem-icon">{card.label}</div>
+            <div className="carditem-icon">{card.labels}</div>
             <h4 className="carditem-title">{card.title}</h4>
             <p className="carditem-description">{card.description}</p>
             <button className="btn btn-outline-primary mt-4">View Details</button>

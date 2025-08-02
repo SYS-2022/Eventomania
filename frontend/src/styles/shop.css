@@ -20,7 +20,7 @@
 
 .shop-controls {
   display: flex;
-  justify-content: space-between; /* separates left and right */
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   margin: 20px 40px;
@@ -184,10 +184,9 @@
     line-height: 1.6;
     color: #eee;
     margin-bottom: 20px;
-    white-space: pre-wrap; /* this allows line breaks and wraps long text */
+    white-space: pre-wrap;
     overflow-wrap: break-word;
-  }
-
+}
 
 .event-buttons {
     display: flex;
@@ -214,6 +213,26 @@
 .add-to-cart-btn:hover {
     background: linear-gradient(to right, #800080, #4b0082);
     transform: scale(1.1);
+}
+
+.edit-btn,
+.delete-btn {
+  background: #6f42c1;
+  color: white;
+  border: none;
+  padding: 14px 24px;
+  border-radius: 14px;
+  font-weight: bold;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: background 0.4s ease, transform 0.3s ease;
+  animation: popIn 0.5s ease;
+}
+
+.edit-btn:hover,
+.delete-btn:hover {
+  background: linear-gradient(to right, #800080, #4b0082);
+  transform: scale(1.1);
 }
 
 .quantity-control {
@@ -254,7 +273,6 @@
     }
 }
 
-/* Responsive */
 @media screen and (max-width: 1440px) {
     .event-container {
         grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
@@ -273,7 +291,6 @@
     }
 }
 
-/* ✅ Custom Toast Styling */
 .Toastify__toast--success svg path {
     fill: #a54bd3 !important;
 }
@@ -282,24 +299,6 @@
     background: linear-gradient(to right, #a54bd3, #ff69b4) !important;
 }
 
-/* ✅ Admin Buttons with Matching Gradient */
-.edit-btn, .delete-btn, .view-details-btn {
-    background: linear-gradient(to right, #a54bd3, #ff69b4);
-    color: white;
-    border: none;
-    padding: 10px 14px;
-    border-radius: 10px;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: background 0.3s ease, transform 0.3s ease;
-}
-
-.edit-btn:hover, .delete-btn:hover, .view-details-btn:hover {
-    background: linear-gradient(to right, #800080, #4b0082);
-    transform: scale(1.05);
-}
-
-/* ✅ Add Event Button (Gradient like Add to Cart) */
 .add-shop-btn {   
     background: linear-gradient(to right, #ff69b4, #d10063);
     color: white;
@@ -316,10 +315,9 @@
     background: linear-gradient(to right, #800080, #4b0082);
 }
 
-.admin-buttons{
+.admin-buttons {
     display: flex;
     gap: 10px;
-
 }
 
 .add-shop-wrapper {
@@ -336,7 +334,106 @@
   cursor: pointer;
   transition: background 0.3s ease, transform 0.3s ease;
 }
+
 .shop-admin-btn:hover {
   background: linear-gradient(to right, #800080, #4b0082);
   transform: scale(1.05);
+}
+
+@media screen and (max-width: 480px) {
+  .event-container {
+    grid-template-columns: 1fr;
+    padding: 10px;
+  }
+
+  .event-card {
+    width: 100%;
+    max-width: 300px;
+    height: auto;
+    margin: 0 auto;
+    border-radius: 8px;
+  }
+
+  .event-image {
+    min-height: 120px;
+  }
+
+  .event-title {
+    font-size: 16px;
+    margin-bottom: 6px;
+  }
+
+  .event-desc {
+    font-size: 12.5px;
+    margin-bottom: 10px;
+    line-height: 1.4;
+  }
+
+  .event-buttons {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 6px;
+  }
+
+  .add-to-cart-btn {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    width: 100%;
+  }
+
+  .edit-btn,
+  .delete-btn {
+    font-size: 0.85rem;
+    padding: 8px 12px;
+    width: 100%;
+  }
+
+  .quantity-control {
+    justify-content: center;
+    gap: 8px;
+  }
+
+  .quantity-btn {
+    padding: 6px 10px;
+    font-size: 1rem;
+  }
+
+  .quantity-number {
+    font-size: 1.1rem;
+  }
+
+  .shop-controls {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 0 12px;
+  }
+
+  .search-box {
+    flex: 1;
+  }
+
+  .search-box input {
+    width: 100%;
+    font-size: 0.85rem;
+    height: 42px;
+  }
+
+  .search-btn {
+    height: 42px;
+    padding: 10px 12px;
+    font-size: 0.85rem;
+  }
+
+  .cart-btn {
+    padding: 10px 12px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+  }
+
+  .cart-badge {
+    top: -6px;
+    right: -6px;
+  }
 }

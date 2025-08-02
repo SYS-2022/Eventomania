@@ -59,19 +59,18 @@ const SignUp = () => {
   }
 
   if (data.user) {
-    const { error: insertError } = await supabase
-      .from('users')
-      .insert({
-        id: data.user.id,
-        email: data.user.email,
-        name: name,
-        role: 'user',
-      });
+  const { error: insertError } = await supabase
+    .from('userprofiles') // ✅ lowercase table name
+    .insert({
+      id: data.user.id,
+      email: data.user.email,
+      full_name: name,
+    });
 
-    if (insertError) {
-      console.error("⚠️ Error saving profile:", insertError.message);
-    }
+  if (insertError) {
+    console.error("⚠️ Error saving profile:", insertError.message);
   }
+}
 
   alert('✅ Confirmation email sent! Please verify your email to login.');
   setEmail('');

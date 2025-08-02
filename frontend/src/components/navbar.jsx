@@ -4,7 +4,7 @@ import { supabase } from "../supabaseClient";
 
 function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
-  const [user, setUser] = useState(null); // ✅ Added user state
+  const [user, setUser] = useState(null);
 
   useEffect(() => {
     const checkSession = async () => {
@@ -14,7 +14,7 @@ function Nav() {
 
       if (session?.user) {
         setLoggedIn(true);
-        setUser(session.user); // ✅ Store the user object
+        setUser(session.user);
       }
     };
 
@@ -24,10 +24,10 @@ function Nav() {
       async (_event, session) => {
         if (session?.user) {
           setLoggedIn(true);
-          setUser(session.user); // ✅ Store the user object
+          setUser(session.user);
         } else {
           setLoggedIn(false);
-          setUser(null); // ✅ Clear user on logout
+          setUser(null);
         }
       }
     );
@@ -42,6 +42,14 @@ function Nav() {
     localStorage.removeItem("isAdmin");
     localStorage.removeItem("role");
     window.location.href = "/";
+  };
+
+  const handleNavLinkClick = () => {
+    const offcanvas = document.querySelector(".offcanvas.show");
+    if (offcanvas) {
+      const bsOffcanvas = bootstrap.Offcanvas.getInstance(offcanvas);
+      bsOffcanvas.hide();
+    }
   };
 
   return (
@@ -90,6 +98,11 @@ function Nav() {
             z-index: 1030;
             background: linear-gradient(to bottom right, #1b1326, #2c1a40);
           }
+          @media (max-width: 768px) {
+            .offcanvas {
+              width: 80% !important;
+            }
+          }
         `}
       </style>
 
@@ -130,22 +143,22 @@ function Nav() {
             <div className="offcanvas-body">
               <ul className="navbar-nav justify-content-center flex-grow-1 pe-3 gap-lg-3">
                 <li className="nav-item">
-                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/">
+                  <Link onClick={handleNavLinkClick} className="nav-link fs-5 fw-medium nav-link-hover" to="/">
                     Home
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/about">
+                  <Link onClick={handleNavLinkClick} className="nav-link fs-5 fw-medium nav-link-hover" to="/about">
                     About
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/events">
+                  <Link onClick={handleNavLinkClick} className="nav-link fs-5 fw-medium nav-link-hover" to="/events">
                     Events
                   </Link>
                 </li>
                 <li className="nav-item">
-                  <Link className="nav-link fs-5 fw-medium nav-link-hover" to="/shop">
+                  <Link onClick={handleNavLinkClick} className="nav-link fs-5 fw-medium nav-link-hover" to="/shop">
                     Shop
                   </Link>
                 </li>
@@ -154,7 +167,6 @@ function Nav() {
               <div className="d-flex align-items-center gap-3 ms-lg-auto mt-3 mt-lg-0">
                 {loggedIn ? (
                   <>
-                    {/* ✅ This line is unchanged */}
                     <span className="text-white fs-6 fw-semibold mb-0">
                       Hello, {user?.user_metadata?.name || user?.email}
                     </span>
@@ -163,11 +175,11 @@ function Nav() {
                     </button>
                   </>
                 ) : (
-                  <Link to="/login">
-                    <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
-                      Login
-                    </button>
-                  </Link>
+                <Link to="/login" onClick={handleNavLinkClick}>
+                  <button className="btn btn-gradient px-4 py-2 fs-5 fw-semibold rounded-3">
+                    Login
+                  </button>
+                </Link>
                 )}
               </div>
             </div>

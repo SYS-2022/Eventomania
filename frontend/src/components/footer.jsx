@@ -1,21 +1,11 @@
 import React from 'react';
-import { Link } from 'react-router-dom'; // Import Link
+import { Link } from 'react-router-dom';
 
 const Footer = () => {
   return (
     <div className="footer-container">
       <footer className="footer">
         <p className="footer-text">© 2025 Company, Inc</p>
-
-        <Link
-          to="/"
-          className="footer-logo"
-          aria-label="Home"
-        >
-          <svg className="bi me-2" width="40" height="32" aria-hidden="true">
-            <use xlinkHref="#bootstrap"></use>
-          </svg>
-        </Link>
 
         <ul className="footer-nav">
           <li className="nav-item">
@@ -36,13 +26,11 @@ const Footer = () => {
         </ul>
       </footer>
 
-      {/* Inline CSS */}
       <style>{`
         .footer-container {
           width: 100%;
           background: #2c1a40;
-          color: #333;
-          padding: 2rem 1rem;
+          padding: 1rem;
           box-shadow: 0 -2px 8px rgba(255, 255, 255, 0.99);
         }
 
@@ -50,41 +38,35 @@ const Footer = () => {
           max-width: 1200px;
           margin: 0 auto;
           display: flex;
-          flex-wrap: wrap;
+          flex-direction: row;
           justify-content: space-between;
           align-items: center;
+          flex-wrap: wrap;
+          text-align: center;
           border-top: 1px solid #dee2e6;
         }
 
         .footer-text {
-          flex: 1 1 30%;
-          margin: 0;
           color: #dee2e6;
           font-weight: 500;
-        }
-
-        .footer-logo {
-          flex: 1 1 30%;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          text-decoration: none;
-          color: #dee2e6;
+          margin: 0.3rem 0;
+          flex: 1 1 100%;
         }
 
         .footer-nav {
-          flex: 1 1 30%;
-          list-style: none;
           display: flex;
-          justify-content: flex-end;
+          justify-content: center;
+          flex-wrap: wrap;
           gap: 1rem;
+          list-style: none;
           padding: 0;
           margin: 0;
+          flex: 1 1 100%;
         }
 
         .footer-link {
           text-decoration: none;
-          color:#dee2e6;
+          color: #dee2e6;
           font-weight: 500;
           transition: color 0.3s ease;
         }
@@ -92,6 +74,23 @@ const Footer = () => {
         .footer-link:hover {
           color: #b58fff;
           text-decoration: underline;
+        }
+
+        @media (min-width: 768px) {
+          .footer {
+            flex-direction: row;
+            text-align: left;
+          }
+
+          .footer-text {
+            flex: 1 1 auto;
+            text-align: left;
+          }
+
+          .footer-nav {
+            justify-content: flex-end;
+            flex: 1 1 auto;
+          }
         }
       `}</style>
     </div>

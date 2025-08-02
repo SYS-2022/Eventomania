@@ -6,7 +6,7 @@ import 'react-toastify/dist/ReactToastify.css';
 import '../styles/EditShop.css';
 
 const EditShop = () => {
-  const { id } = useParams(); // get shop item ID from URL
+  const { id } = useParams();
   const navigate = useNavigate();
   const [formData, setFormData] = useState({
     title: '',
@@ -15,20 +15,28 @@ const EditShop = () => {
     price: ''
   });
 
+  const [loading, setLoading] = useState(true);
+
   useEffect(() => {
     const fetchItem = async () => {
       const { data, error } = await supabase
         .from('shopitems')
         .select('*')
-        .eq('id', id)
+        .eq('id', parseInt(id)) // ✅ convert id to number
         .single();
 
-      if (error) {
-        toast.error("Error loading item");
-        console.error(error);
+      if (error || !data) {
+        toast.error('Error loading item');
+        console.error('Fetch error:', error);
       } else {
-        setFormData(data);
+        setFormData({
+          title: data.title || '',
+          desc: data.desc || '',
+          img: data.img || '',
+          price: data.price?.toString() || '',
+        });
       }
+      setLoading(false);
     };
 
     fetchItem();
@@ -36,27 +44,38 @@ const EditShop = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const { error } = await supabase
+    const parsedId = parseInt(id);
+    const parsedPrice = parseFloat(formData.price);
+
+    console.log("Updating ID:", parsedId);
+    console.log("Data to update:", formData);
+
+    const { data, error } = await supabase
       .from('shopitems')
       .update({
         title: formData.title,
         desc: formData.desc,
         img: formData.img,
-        price: parseFloat(formData.price),
+        price: parsedPrice,
+        user_id: user.id,
       })
-      .eq('id', id);
+      .eq('id', parsedId); // ✅ id as number
 
     if (error) {
-      toast.error("Failed to update item.");
-      console.error(error);
+      toast.error('Failed to update item.');
+      console.error('Update error:', error);
     } else {
-      toast.success("Item updated!");
+      console.log('Update result:', data);
+      toast.success('Item updated!');
       navigate('/shop');
     }
   };
@@ -64,40 +83,44 @@ const EditShop = () => {
   return (
     <div className="edit-shop-form">
       <h2>Edit Shop Item</h2>
-      <form onSubmit={handleSubmit}>
-        <input
-          type="text"
-          name="title"
-          value={formData.title}
-          onChange={handleChange}
-          placeholder="Title"
-          required
-        />
-        <textarea
-          name="desc"
-          value={formData.desc}
-          onChange={handleChange}
-          placeholder="Description"
-          required
-        />
-        <input
-          type="url"
-          name="img"
-          value={formData.img}
-          onChange={handleChange}
-          placeholder="Image URL"
-          required
-        />
-        <input
-          type="number"
-          name="price"
-          value={formData.price}
-          onChange={handleChange}
-          placeholder="Price"
-          required
-        />
-        <button type="submit">Update Item</button>
-      </form>
+      {loading ? (
+        <p>Loading...</p>
+      ) : (
+        <form onSubmit={handleSubmit}>
+          <input
+            type="text"
+            name="title"
+            value={formData.title}
+            onChange={handleChange}
+            placeholder="Title"
+            required
+          />
+          <textarea
+            name="desc"
+            value={formData.desc}
+            onChange={handleChange}
+            placeholder="Description"
+            required
+          />
+          <input
+            type="url"
+            name="img"
+            value={formData.img}
+            onChange={handleChange}
+            placeholder="Image URL"
+            required
+          />
+          <input
+            type="number"
+            name="price"
+            value={formData.price}
+            onChange={handleChange}
+            placeholder="Price"
+            required
+          />
+          <button type="submit">Update Item</button>
+        </form>
+      )}
       <ToastContainer />
     </div>
   );

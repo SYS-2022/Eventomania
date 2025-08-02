@@ -1,15 +1,14 @@
 import React, { useEffect, useState } from 'react';
 import '../styles/shop.css';
 import { useCart } from "../pages/CartContext";
-
 import { useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
+import { toast, Slide } from 'react-toastify';
 
-const ShopCard = ({ item, onDelete }) => {
-  const navigate = useNavigate(); 
+const ShopCard = ({ item, onDelete, userRole }) => {
+  const navigate = useNavigate();
   const { cart, addToCart, increaseQuantity, decreaseQuantity } = useCart();
   const quantity = cart[item.id] || 0;
-  const role = localStorage.getItem("role");
 
   const handleDelete = async () => {
     const confirmed = window.confirm(`Are you sure you want to delete "${item.title}"?`);
@@ -68,13 +67,12 @@ const ShopCard = ({ item, onDelete }) => {
             </div>
           )}
 
-          {role === "admin" ? (
+          {/* ✅ Show edit/delete only if admin */}
+          {userRole === "admin" && (
             <div className="admin-buttons">
               <button className="shop-admin-btn" onClick={() => navigate(`/EditShop/${item.id}`)}>Edit</button>
               <button className="shop-admin-btn" onClick={handleDelete}>Delete</button>
             </div>
-          ) : (
-            <button className="view-details-btn">View Details</button>
           )}
         </div>
       </div>
@@ -89,8 +87,27 @@ const Shop = () => {
   const [items, setItems] = useState([]);
   const [filteredItems, setFilteredItems] = useState([]);
   const [loading, setLoading] = useState(true);
-  const role = localStorage.getItem("role");
+  const [userRole, setUserRole] = useState('');
   const totalItemsInCart = Object.values(cart).reduce((sum, qty) => sum + qty, 0);
+
+  useEffect(() => {
+    const fetchUserRole = async () => {
+      const {
+        data: { user },
+        error,
+      } = await supabase.auth.getUser();
+
+      if (error) {
+        console.error('Error fetching user:', error.message);
+        return;
+      }
+
+      const role = user?.user_metadata?.role || 'user';
+      setUserRole(role);
+    };
+
+    fetchUserRole();
+  }, []);
 
   useEffect(() => {
     const fetchItems = async () => {
@@ -137,7 +154,7 @@ const Shop = () => {
             </button>
           </div>
 
-          {role === "admin" && (
+          {userRole === "admin" && (
             <div className="add-shop-wrapper">
               <button className="add-shop-btn" onClick={() => navigate("/addshop")}>
                 Add New Shop Item
@@ -162,6 +179,7 @@ const Shop = () => {
             <ShopCard
               key={item.id}
               item={item}
+              userRole={userRole}
               onDelete={(deletedId) =>
                 setFilteredItems((prev) => prev.filter(i => i.id !== deletedId))
               }
@@ -171,8 +189,6 @@ const Shop = () => {
           <p className="no-items-message">No items found.</p>
         )}
       </div>
-
-      
     </div>
   );
 };
