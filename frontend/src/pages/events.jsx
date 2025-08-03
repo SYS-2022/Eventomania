@@ -30,7 +30,7 @@ const EventCard = React.memo(({ event, onViewDetails, onEdit, onDelete, userRole
         <p className="event-desc">{event.desc}</p>
         <div className="event-buttons">
           {/* This button will trigger navigation to the detailed event page */}
-          <button onClick={() => onViewDetails(event)}>View Details</button>
+          <button classname="view"onClick={() => onViewDetails(event)}>View Details</button>
           <span>Seats: {event.seats}</span>
           {userRole === 'admin' && (
             <div className="admin-controls">

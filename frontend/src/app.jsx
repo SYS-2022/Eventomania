@@ -1,4 +1,5 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useState, useEffect } from "react";
 import Home from "./pages/home.jsx";
 import Events from "./pages/events.jsx";
 import EventDetails from "./pages/eventDetails.jsx";
@@ -16,7 +17,21 @@ import EditEvent from './pages/EditEvent.jsx';
 import EditShop from './pages/EditShop.jsx';
 import SignUp from './pages/signup.jsx'; 
 import { ToastContainer } from 'react-toastify';
+import LoadingScreen from "./components/LoadingScreen"; // ✅ import loading screen
+
 function App() {
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    // Simulate a delay
+    const timer = setTimeout(() => setLoading(false), 2000); // change to match your animation
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <LoadingScreen />;
+  }
+
   return (
     <CartProvider>
       <BrowserRouter>

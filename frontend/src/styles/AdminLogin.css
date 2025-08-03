@@ -147,3 +147,50 @@
       color: #bbb;
       user-select: none;
     }
+    @media (max-width: 699px) {
+  .admin-login-container {
+    height: 70dvh;
+    padding: 0;
+  }
+
+  .admin-login-box {
+    width: 90%;
+    padding: 20px 20px;
+  }
+
+  .admin-login-box h2 {
+    font-size: 20px;
+  }
+
+  .login-form {
+    gap: 10px;
+    margin-bottom: 10px; /* ⬅ reduce this from 20px to 10px */
+    margin-top: 0;        /* ⬅ remove any top margin if present */
+  }
+
+  .login-form input,
+  .password-input {
+    font-size: 14px;
+    padding: 8px 12px;
+  }
+
+  .login-button,
+  .google-button {
+    font-size: 14px;
+    padding: 9px;
+  }
+
+  .signup-text,
+  .Signup-text {
+    font-size: 16px;
+  }
+
+  .google-button img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .toggle-icon {
+    font-size: 1rem;
+  }
+}

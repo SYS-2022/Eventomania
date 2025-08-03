@@ -156,8 +156,7 @@ const Shop = () => {
 
           {userRole === "admin" && (
             <div className="add-shop-wrapper">
-              <button className="add-shop-btn" onClick={() => navigate("/addshop")}>
-                Add New Shop Item
+              <button className="add-shop-btn" onClick={() => navigate("/addshop")}>Add Item
               </button>
             </div>
           )}

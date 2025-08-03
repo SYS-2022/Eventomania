@@ -1,4 +1,6 @@
 import React, { useEffect, useState } from "react";
+import Lottie from "lottie-react";
+import hand from "../assets/hand.json"; // Make sure the path is correct
 
 function LoadingScreen() {
   const [progress, setProgress] = useState(0);
@@ -10,13 +12,14 @@ function LoadingScreen() {
         clearInterval(interval);
         return 100;
       });
-    }, 20); // Adjust speed as needed
+    }, 20); // Adjust speed if needed
     return () => clearInterval(interval);
   }, []);
 
   return (
     <div style={styles.container}>
-      <h2 style={styles.text}>Loading... {progress}%</h2>
+      <Lottie animationData={hand} loop={true} style={styles.animation} />
+     
     </div>
   );
 }
@@ -32,6 +35,11 @@ const styles = {
     alignItems: "center",
     padding: "20px",
     boxSizing: "border-box",
+  },
+  animation: {
+    width: "700px",
+    height: "700px",
+    marginBottom: "20px",
   },
   text: {
     fontSize: "clamp(1.5rem, 5vw, 3rem)",

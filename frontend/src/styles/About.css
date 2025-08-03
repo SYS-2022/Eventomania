@@ -38,7 +38,7 @@ body.dark-mode {
   font-weight: bolder;
   font-size: 2.5rem;
   background: linear-gradient(135deg, #6f42c1, #d63384);
-  background-clip: text; /* Added */
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   padding-top: 30px;
@@ -54,8 +54,6 @@ body.dark-mode {
 .featurettes-container {
   max-width: 1200px;
   margin: auto;
-
-
 }
 
 .featurette {
@@ -63,12 +61,8 @@ body.dark-mode {
   align-items: center;
   margin-bottom: 60px;
   gap: 40px;
-
   transform: translateY(30px);
   animation: fadeUp 1s forwards;
-  /*border: #ffffff 1px solid;
-  border-radius: 10px;*/
-  
 }
 
 .featurette:nth-child(even) {
@@ -105,7 +99,7 @@ body.dark-mode {
 
 .featurette h2 span {
   background: linear-gradient(135deg, #6f42c1, #d63384);
-  background-clip: text; /* Added */
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -121,7 +115,7 @@ body.dark-mode {
   border-radius: 20px;
   text-align: center;
   max-width: 1700px;
-  margin: 50px auto 0;
+  margin: 50px 40px;
   opacity: 0;
   transform: translateY(20px);
   animation: fadeUp 1s forwards;
@@ -133,7 +127,7 @@ body.dark-mode {
   font-size: 2rem;
   font-weight: bold;
   background: linear-gradient(135deg, #e7ddfb, #ffb8da);
-  background-clip: text; /* Added */
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -154,7 +148,7 @@ body.dark-mode {
 .testimonial-title,
 .testimonial-subtitle {
   background: linear-gradient(135deg, #6f42c1, #d63384);
-  background-clip: text; /* Added */
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -176,7 +170,6 @@ body.dark-mode {
   justify-content: center;
   align-items: center;
   position: relative;
-
 }
 
 .testimonial-wrapper {
@@ -223,8 +216,8 @@ body.dark-mode {
 
 .testimonial-name {
   font-weight: bold;
-  background: linear-gradient(135deg, #5917cb, #931d58 );
-  background-clip: text; /* Added */
+  background: linear-gradient(135deg, #5917cb, #931d58);
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -233,7 +226,7 @@ body.dark-mode {
   font-size: 4rem;
   cursor: pointer;
   background: linear-gradient(135deg, #6f42c1, #d63384);
-  background-clip: text; /* Added */
+  background-clip: text;
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   transition: transform 0.3s ease;
@@ -343,11 +336,11 @@ body.dark-mode {
 @keyframes fadeUp {
   from {
     opacity: 0;
-    transform: translateY(30px); /* starts lower */
+    transform: translateY(30px);
   }
   to {
     opacity: 1;
-    transform: translateY(0);    /* moves up to original */
+    transform: translateY(0);
   }
 }
 
@@ -371,7 +364,7 @@ body.dark-mode {
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Responsive */
+/* Responsive for tablets/smaller desktops */
 @media (max-width: 900px) {
   .featurette {
     flex-direction: column;
@@ -397,19 +390,118 @@ body.dark-mode {
     object-fit: cover;
   }
   .about-event p {
-    font-size:0.95rem;
+    font-size: 0.95rem;
   }
 }
 
-/* Dark Mode (prefers-color-scheme) */
+/* Responsive for small mobile screens (e.g., 320px - 480px) */
+@media (max-width: 480px) {
+  .featurette {
+    flex-direction: column;
+    gap: 16px;
+    text-align: center;
+    margin-bottom: 40px;
+    padding: 0 10px;
+  }
+
+  .featurette .image {
+    flex: none;
+    width: 100%;
+    max-width: 250px;
+    margin: 0 auto;
+  }
+
+  .featurette .image img {
+    width: 100%;
+    max-height: 200px;
+    object-fit: contain;
+  }
+
+  .featurette .text {
+    padding: 10px 0;
+  }
+
+  .featurette h2,
+  .featurette .text h2 {
+    font-size: 1.2rem !important;
+}
+
+
+  .featurette p {
+    font-size: 0.75rem !important;
+  }
+
+  .about-event {
+    padding: 20px 10px !important;
+    margin: 30px 20px;
+  }
+
+  .about-event h2 {
+    font-size: 1.5rem;
+  }
+
+  .about-event p {
+    font-size: 0.9rem;
+  }
+
+  .testimonial-card {
+    min-height: auto;
+    width: 100%;
+    padding: 15px;
+  }
+
+  .testimonial-avatar {
+    width: 60px;
+    height: 60px;
+  }
+
+  .testimonial-text {
+    font-size: 0.9rem;
+  }
+
+  .testimonial-name {
+    font-size: 1rem;
+  }
+
+  .feedback-title {
+    font-size: 1.5rem;
+  }
+
+  .submit-btn {
+    padding: 8px 16px;
+    font-size: 0.9rem;
+  }
+
+  .rating .stars .star {
+    font-size: 1.5rem;
+  }
+
+  .feedback-form {
+    padding: 30px 20px 40px;
+  }
+
+  .header h1 {
+    font-size: 1.8rem;
+  }
+
+  .header p {
+    font-size: 1rem;
+  }
+
+  label {
+    font-size: 1.2rem;
+  }
+}
+
+/* Dark Mode */
 @media (prefers-color-scheme: dark) {
   body {
     background-color: var(--bg-color);
     color: var(--text-color);
   }
 }
+
 label {
   font-weight: bold;
   font-size: 1.5rem;
 }
-
