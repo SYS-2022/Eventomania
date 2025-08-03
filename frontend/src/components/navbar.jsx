@@ -109,7 +109,7 @@ function Nav() {
       <nav className="sticky-top navbar navbar-expand-lg navbar-dark py-4 shadow-sm" aria-label="Offcanvas navbar large">
         <div className="container-fluid px-4">
           <Link className="navbar-brand fs-2 fw-bold text-gradient" to="/">
-            EventManager
+            Eventomania
           </Link>
           <button
             className="navbar-toggler"

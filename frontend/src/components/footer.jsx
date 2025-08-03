@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <div className="footer-container">
       <footer className="footer">
-        <p className="footer-text">© 2025 Company, Inc</p>
+        <p className="footer-text">© 2025 Eventomania, Inc</p>
 
         <ul className="footer-nav">
           <li className="nav-item">

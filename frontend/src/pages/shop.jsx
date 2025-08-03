@@ -154,15 +154,15 @@ const Shop = () => {
             </button>
           </div>
 
-          {userRole === "admin" && (
+        </div>
+
+        <div className="right-controls">
+                  {userRole === "admin" && (
             <div className="add-shop-wrapper">
               <button className="add-shop-btn" onClick={() => navigate("/addshop")}>Add Item
               </button>
             </div>
           )}
-        </div>
-
-        <div className="right-controls">
           <button className="cart-btn" onClick={() => navigate("/cart")}>
             <i className="fas fa-shopping-cart"></i> My Cart
             <span className="cart-badge">{totalItemsInCart}</span>

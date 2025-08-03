@@ -4,6 +4,7 @@ import hand from "../assets/hand.json"; // Make sure the path is correct
 
 function LoadingScreen() {
   const [progress, setProgress] = useState(0);
+  const [windowWidth, setWindowWidth] = useState(window.innerWidth);
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -12,14 +13,31 @@ function LoadingScreen() {
         clearInterval(interval);
         return 100;
       });
-    }, 20); // Adjust speed if needed
-    return () => clearInterval(interval);
+    }, 20);
+
+    const handleResize = () => setWindowWidth(window.innerWidth);
+    window.addEventListener("resize", handleResize);
+    return () => {
+      clearInterval(interval);
+      window.removeEventListener("resize", handleResize);
+    };
   }, []);
+
+  // Responsive sizing for animation
+  const animationSize =
+    windowWidth <= 480
+      ? 250
+      : windowWidth <= 768
+      ? 400
+      : 700;
 
   return (
     <div style={styles.container}>
-      <Lottie animationData={hand} loop={true} style={styles.animation} />
-     
+      <Lottie
+        animationData={hand}
+        loop={true}
+        style={{ width: animationSize, height: animationSize }}
+      />
     </div>
   );
 }
@@ -35,19 +53,6 @@ const styles = {
     alignItems: "center",
     padding: "20px",
     boxSizing: "border-box",
-  },
-  animation: {
-    width: "700px",
-    height: "700px",
-    marginBottom: "20px",
-  },
-  text: {
-    fontSize: "clamp(1.5rem, 5vw, 3rem)",
-    fontWeight: 700,
-    color: "#f0e6ff",
-    textAlign: "center",
-    textShadow: "1px 1px 8px rgba(0,0,0,0.4)",
-    fontFamily: "'Segoe UI', sans-serif",
   },
 };
 
