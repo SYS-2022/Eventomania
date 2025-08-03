@@ -1,9 +1,21 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/Home.css";
 import { useNavigate } from "react-router-dom";
+import LoadingScreen from "../components/LoadingScreen";
 
 function Home() {
   const navigate = useNavigate();
+  const [loading, setLoading] = useState(true); // ✅ State for loading
+
+  useEffect(() => {
+    const timer = setTimeout(() => setLoading(false), 1500); // Adjust duration if needed
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (loading) {
+    return <LoadingScreen />; // ✅ Show loading screen
+  }
+
   return (
     <>
       <Carousel />

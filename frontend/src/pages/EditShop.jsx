@@ -16,13 +16,35 @@ const EditShop = () => {
   });
 
   const [loading, setLoading] = useState(true);
+  const [sessionUserId, setSessionUserId] = useState(null);
 
+  // ✅ Fetch session user ID once
+  useEffect(() => {
+    const fetchUser = async () => {
+      const {
+        data: { user },
+        error
+      } = await supabase.auth.getUser();
+
+      if (user) {
+        setSessionUserId(user.id);
+      } else {
+        toast.error('You must be logged in to edit items.');
+        console.error('Auth error:', error);
+        navigate('/login');
+      }
+    };
+
+    fetchUser();
+  }, [navigate]);
+
+  // ✅ Fetch the item by ID
   useEffect(() => {
     const fetchItem = async () => {
       const { data, error } = await supabase
         .from('shopitems')
         .select('*')
-        .eq('id', parseInt(id)) // ✅ convert id to number
+        .eq('id', parseInt(id))
         .single();
 
       if (error || !data) {
@@ -36,6 +58,7 @@ const EditShop = () => {
           price: data.price?.toString() || '',
         });
       }
+
       setLoading(false);
     };
 
@@ -56,25 +79,26 @@ const EditShop = () => {
     const parsedId = parseInt(id);
     const parsedPrice = parseFloat(formData.price);
 
-    console.log("Updating ID:", parsedId);
-    console.log("Data to update:", formData);
+    if (!sessionUserId) {
+      toast.error('User not authenticated.');
+      return;
+    }
 
-    const { data, error } = await supabase
+    // ✅ Do not update `user_id` during edit — keep it as it is
+    const { error } = await supabase
       .from('shopitems')
       .update({
         title: formData.title,
         desc: formData.desc,
         img: formData.img,
         price: parsedPrice,
-        user_id: user.id,
       })
-      .eq('id', parsedId); // ✅ id as number
+      .eq('id', parsedId);
 
     if (error) {
       toast.error('Failed to update item.');
       console.error('Update error:', error);
     } else {
-      console.log('Update result:', data);
       toast.success('Item updated!');
       navigate('/shop');
     }
