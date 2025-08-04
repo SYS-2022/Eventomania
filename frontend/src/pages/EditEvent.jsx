@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { supabase } from '../supabaseClient';
-import '../styles/addEvent.css';
+import '../styles/AddEvent.css';
 
 const EditEvent = () => {
   const { id } = useParams();
