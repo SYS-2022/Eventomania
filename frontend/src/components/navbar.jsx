@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
+import logoname from "../assets/logoname.png";
+import logo from "../../logo.png";
 
 function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -98,6 +100,19 @@ function Nav() {
             z-index: 1030;
             background: linear-gradient(to bottom right, #1b1326, #2c1a40);
           }
+          .logo-img {
+            height: 60px;
+            width: auto;
+            max-width: 200px;
+            object-fit: contain;
+          }
+
+          @media (max-width: 768px) {
+            .logo-img {
+              height: 45px;
+              max-width: 150px;
+            }
+          }
           @media (max-width: 768px) {
             .offcanvas {
               width: 80% !important;
@@ -108,9 +123,10 @@ function Nav() {
 
       <nav className="sticky-top navbar navbar-expand-lg navbar-dark py-4 shadow-sm" aria-label="Offcanvas navbar large">
         <div className="container-fluid px-4">
-          <Link className="navbar-brand fs-2 fw-bold text-gradient" to="/">
-            Eventomania
-          </Link>
+<Link className="navbar-brand d-flex align-items-center gap-2" to="/">
+  <img src="/logo.png" alt="Eventomania icon" className="logo" style={{ height: "50px", width: "50px", marginTop: "0px" }} />
+  <img src={logoname} alt="Eventomania name" className="logo-img" />
+</Link>
           <button
             className="navbar-toggler"
             type="button"
