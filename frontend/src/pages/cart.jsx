@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { useCart } from './CartContext';
 import { supabase } from '../supabaseClient';
-import '../styles/cart.css';
+import '../styles/Cart.css';
 import { Link } from 'react-router-dom';
 
 const Cart = () => {
