@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
 import logoname from "../assets/logoname.png";
+import logo from "../assets/logo.png";
 
 function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
@@ -123,7 +124,7 @@ function Nav() {
       <nav className="sticky-top navbar navbar-expand-lg navbar-dark py-4 shadow-sm" aria-label="Offcanvas navbar large">
         <div className="container-fluid px-4">
 <Link className="navbar-brand d-flex align-items-center gap-2" to="/">
-  <img src="/logo.png" alt="Eventomania icon" className="logo" style={{ height: "50px", width: "50px", marginTop: "0px" }} />
+  <img src={logo} alt="Eventomania icon" className="logo" style={{ height: "50px", width: "50px" }} />
   <img src={logoname} alt="Eventomania name" className="logo-img" />
 </Link>
           <button
