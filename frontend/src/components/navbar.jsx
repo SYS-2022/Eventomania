@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { supabase } from "../supabaseClient";
 import logoname from "../assets/logoname.png";
-import logo from "../assets/logo.png";
+import logo from "/logo.png";
 
 function Nav() {
   const [loggedIn, setLoggedIn] = useState(false);
